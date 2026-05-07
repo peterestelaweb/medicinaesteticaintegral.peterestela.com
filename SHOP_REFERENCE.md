@@ -1,0 +1,86 @@
+# Sol Clinic Shop Reference
+
+Shop ID principal: `SHF7Q6`
+
+Enlaces base de trabajo:
+
+- Member / tienda: `https://ww1.lifeplus.com/SHF7Q6/M`
+- Shopper / tienda: `https://ww1.lifeplus.com/SHF7Q6/S`
+
+Nota:
+
+- Toda URL de producto, carrito o flujo de compra que preparemos para Sol Clinic debe salir de esta Shop.
+
+## Pack manual pendiente
+
+`Limpieza Colon Basica`
+
+Productos de referencia del pack:
+
+- `Colloidal Silver`
+- `Cogelin`
+- `Aloe Vera Caps`
+- `Solis Green Medley`
+- `MSM Plus comprimidos`
+- `Para Balance`
+- `Proanthenols 100`
+
+Importante:
+
+- El precio, el precio ASAP y los IP de este pack deben recalcularse manualmente.
+- No usar como definitivos los importes antiguos del PDF sin rehacer la suma en la Shop `S`.
+
+## Índice de packs Shop S
+
+Referencia tomada de la búsqueda:
+
+- `https://ww1.lifeplus.com/SHF7Q6/S/es/es/web-page/products?search=pack`
+
+Packs de suplementos identificados en la Shop `S`:
+
+- `3490` `MR Light Pack - Chocolate con opciones veganas`
+- `3491` `Women's Special`
+- `3492` `Winter Boost Pack`
+- `3493` `Winter Boost Pack Ultra`
+- `3499` `Daily Protein Pack - Chocolate`
+- `3500` `Daily Protein Pack - Vainilla`
+- `3501` `Daily Protein Pack - Vainilla sin edulcorante`
+- `3502` `Maintain & Protect 50`
+- `3503` `Maintain & Protect 50 Gold`
+- `3504` `Maintain & Protect 100`
+- `3505` `Maintain & Protect 100 Gold`
+- `3506` `Maintain & Protect 100 Gold Light`
+- `3507` `Maintain, Protect & Satisfy - Chocolate`
+- `3508` `Maintain, Protect & Satisfy Gold - Chocolate`
+- `3509` `Maintain, Protect & Satisfy - Vainilla`
+- `3510` `Maintain, Protect & Satisfy Gold - Vainilla`
+- `3512` `Maintain, Protect & Satisfy Gold - Vainilla sin edulcorante`
+- `3513` `Everyday Wellbeing`
+- `3514` `Everyday Wellbeing sin yodo`
+- `3515` `Everyday Wellbeing Gold`
+- `3516` `Everyday Wellbeing Gold sin yodo`
+- `3517` `Everyday Wellbeing Plus`
+- `3518` `Everyday Wellbeing Plus Gold`
+- `3519` `Sport Pack - En bote - Cítricos`
+- `3520` `MR Pack - Chocolate`
+- `3521` `MR Pack - Vainilla`
+- `3522` `MR Pack - Vainilla sin edulcorante`
+- `3523` `MR Pack - Chocolate con opciones veganas`
+- `4168` `Sport Pack Sachet Berry 30 ct`
+- `4169` `Sport Pack Sachet Citrus 30 ct`
+
+Uso:
+
+- cuando un pack aparezca en la web o en LifePlus, se debe validar siempre contra su detalle `product-details/<codigo>` en la Shop `S`;
+- no usar `M` para QR de cliente final.
+
+## Códigos descartados
+
+Los siguientes códigos aparecieron en búsquedas/listados auxiliares, pero no resuelven a un detalle real utilizable en la Shop `S`. Se eliminan del catálogo web y no se deben usar para QR:
+
+- `3494`
+- `3495`
+- `3496`
+- `3497`
+- `3511`
+- `3524`

@@ -1,0 +1,648 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sol Clinic | Programas LifePlus</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --cream: #f7f2e9;
+        --paper: #fffaf1;
+        --ink: #18130f;
+        --muted: #6c6258;
+        --green: #073f35;
+        --green-soft: #e5eee8;
+        --wood: #a86935;
+        --line: #ded3c3;
+        --ok: #1d6b52;
+        --pending: #b66a2d;
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--cream);
+        color: var(--ink);
+        font-family: Manrope, system-ui, sans-serif;
+      }
+      a { color: inherit; }
+
+      .hero {
+        min-height: 78svh;
+        position: relative;
+        display: grid;
+        align-items: end;
+        overflow: hidden;
+        background: var(--green);
+      }
+      .hero img.hero-photo {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: 52% 56%;
+      }
+      .hero::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+          linear-gradient(90deg, rgba(7, 63, 53, 0.88) 0%, rgba(7, 63, 53, 0.52) 37%, rgba(7, 63, 53, 0.08) 78%),
+          linear-gradient(0deg, rgba(24, 19, 15, 0.22), rgba(24, 19, 15, 0.06));
+      }
+      .hero-inner {
+        position: relative;
+        z-index: 1;
+        width: min(1180px, calc(100% - 40px));
+        margin: 0 auto;
+        padding: 34px 0 42px;
+        color: white;
+      }
+      .eyebrow {
+        color: #d9c4a6;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+      }
+      h1 {
+        max-width: 780px;
+        margin: 12px 0 18px;
+        font-family: "Cormorant Garamond", serif;
+        font-size: clamp(52px, 8vw, 112px);
+        line-height: 0.88;
+        font-weight: 700;
+        letter-spacing: 0;
+      }
+      .hero-copy {
+        max-width: 620px;
+        margin: 0;
+        color: rgba(255,255,255,0.86);
+        font-size: 18px;
+        line-height: 1.65;
+      }
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 26px;
+      }
+      .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;
+        padding: 0 18px;
+        border: 1px solid rgba(255,255,255,0.72);
+        background: rgba(255,255,255,0.92);
+        color: var(--green);
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 800;
+        transition: transform 180ms ease, background 180ms ease;
+      }
+      .button.secondary {
+        background: rgba(7, 63, 53, 0.36);
+        color: white;
+      }
+      .button:hover { transform: translateY(-2px); }
+
+      .page {
+        width: min(1180px, calc(100% - 40px));
+        margin: 0 auto;
+      }
+      .asap-band {
+        display: grid;
+        grid-template-columns: 0.8fr 1.2fr;
+        gap: 36px;
+        padding: 46px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .asap-band h2,
+      .catalog-head h2 {
+        margin: 0;
+        color: var(--green);
+        font-family: "Cormorant Garamond", serif;
+        font-size: clamp(38px, 5vw, 64px);
+        line-height: 0.95;
+        letter-spacing: 0;
+      }
+      .asap-band p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 17px;
+        line-height: 1.75;
+      }
+      .price-legend {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        border: 1px solid var(--line);
+        background: var(--paper);
+        margin-top: 24px;
+      }
+      .legend-item {
+        padding: 18px;
+        border-right: 1px solid var(--line);
+      }
+      .legend-item:last-child { border-right: 0; }
+      .legend-label {
+        color: var(--green);
+        font-size: 12px;
+        font-weight: 900;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+      .legend-copy {
+        margin-top: 8px;
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.55;
+      }
+
+      .catalog {
+        padding: 44px 0 72px;
+      }
+      .catalog-head {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 28px;
+        margin-bottom: 26px;
+      }
+      .catalog-head p {
+        max-width: 540px;
+        margin: 0;
+        color: var(--muted);
+        line-height: 1.65;
+      }
+      .program-list {
+        border-top: 1px solid var(--green);
+      }
+      .group-title {
+        padding: 22px 0 10px;
+        border-bottom: 1px solid var(--line);
+      }
+      .group-title .eyebrow {
+        color: var(--wood);
+      }
+      .group-title h3 {
+        margin: 6px 0 0;
+        color: var(--green);
+        font-family: "Cormorant Garamond", serif;
+        font-size: 34px;
+        line-height: 0.98;
+      }
+      .program {
+        display: grid;
+        grid-template-columns: 190px 1fr 360px 130px;
+        gap: 24px;
+        align-items: center;
+        padding: 24px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .visual {
+        width: 190px;
+        min-height: 150px;
+        background: linear-gradient(180deg, rgba(255,255,255,0.72), rgba(255,250,241,0.92));
+        border: 1px solid var(--line);
+        display: grid;
+        place-items: center;
+        padding: 10px;
+      }
+      .visual img {
+        display: block;
+        width: 100%;
+        height: auto;
+        object-fit: contain;
+        mix-blend-mode: multiply;
+      }
+      .visual-grid {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+      }
+      .visual-grid img {
+        aspect-ratio: 1 / 1.12;
+        object-fit: contain;
+        background: white;
+      }
+      .visual.pack-card {
+        align-content: center;
+        justify-items: start;
+        background:
+          radial-gradient(circle at top right, rgba(168, 105, 53, 0.14), transparent 40%),
+          linear-gradient(180deg, rgba(255,255,255,0.96), rgba(247,242,233,0.96));
+        padding: 16px;
+      }
+      .pack-card-code {
+        color: var(--wood);
+        font-size: 11px;
+        font-weight: 900;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+      .pack-card-name {
+        margin-top: 8px;
+        color: var(--green);
+        font-family: "Cormorant Garamond", serif;
+        font-size: 28px;
+        font-weight: 700;
+        line-height: 0.96;
+      }
+      .pack-card-meta {
+        margin-top: 10px;
+        color: var(--muted);
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      .visual.composite {
+        position: relative;
+        overflow: hidden;
+        padding: 0;
+        min-height: 190px;
+      }
+      .visual.composite .base-image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: left center;
+        mix-blend-mode: normal;
+      }
+      .visual.composite .overlay-card {
+        position: absolute;
+        right: 8px;
+        top: 8px;
+        width: 58px;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        box-shadow: none;
+      }
+      .visual.composite .overlay-card img {
+        width: 100%;
+        filter: drop-shadow(0 12px 16px rgba(24, 19, 15, 0.18));
+        mix-blend-mode: multiply;
+      }
+      .visual.composite .overlay-card span {
+        display: none;
+      }
+      .qr {
+        color: var(--green);
+        display: grid;
+        place-items: center;
+        text-align: center;
+        font-size: 11px;
+        font-weight: 900;
+        line-height: 1.25;
+        text-decoration: none;
+      }
+      .qr img {
+        width: 108px;
+        height: 108px;
+        display: block;
+        border: 1px solid var(--green);
+        background: var(--paper);
+        padding: 6px;
+      }
+      .qr span {
+        display: block;
+        margin-top: 7px;
+      }
+      .qr-set {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+      .qr-set .qr img {
+        width: 58px;
+        height: 58px;
+        padding: 4px;
+      }
+      .qr-set .qr span {
+        margin-top: 4px;
+        font-size: 10px;
+      }
+      .qr:hover img { background-color: rgba(7, 63, 53, 0.08); }
+      .code {
+        color: var(--wood);
+        font-size: 12px;
+        font-weight: 900;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+      .name {
+        margin-top: 5px;
+        color: var(--green);
+        font-family: "Cormorant Garamond", serif;
+        font-size: 32px;
+        font-weight: 700;
+        line-height: 1;
+      }
+      .note {
+        margin-top: 8px;
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.5;
+      }
+      .components {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 12px;
+      }
+      .component-pill {
+        border: 1px solid var(--line);
+        background: var(--paper);
+        color: var(--green);
+        padding: 6px 10px;
+        font-size: 11px;
+        font-weight: 800;
+        line-height: 1.25;
+      }
+      .prices {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        border: 1px solid var(--line);
+        background: rgba(255,250,241,0.64);
+      }
+      .price {
+        padding: 12px 14px;
+        border-right: 1px solid var(--line);
+      }
+      .price:last-child { border-right: 0; }
+      .price span {
+        display: block;
+        color: var(--muted);
+        font-size: 11px;
+        font-weight: 800;
+        text-transform: uppercase;
+      }
+      .price strong {
+        display: block;
+        margin-top: 4px;
+        color: var(--ink);
+        font-size: 17px;
+      }
+      .status {
+        color: var(--ok);
+        font-size: 12px;
+        font-weight: 900;
+        line-height: 1.35;
+        text-transform: uppercase;
+      }
+      .status.pending { color: var(--pending); }
+      .footer-note {
+        margin: 26px 0 0;
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.7;
+      }
+
+      @keyframes rise {
+        from { opacity: 0; transform: translateY(16px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      .hero-inner > * { animation: rise 700ms ease both; }
+      .hero-inner > *:nth-child(2) { animation-delay: 80ms; }
+      .hero-inner > *:nth-child(3) { animation-delay: 150ms; }
+      .hero-inner > *:nth-child(4) { animation-delay: 220ms; }
+      .program { transition: background 180ms ease, padding-left 180ms ease; }
+      .program:hover {
+        background: rgba(7, 63, 53, 0.045);
+        padding-left: 12px;
+      }
+
+      @media (max-width: 980px) {
+        .asap-band,
+        .catalog-head,
+        .program {
+          grid-template-columns: 1fr;
+        }
+        .program { gap: 14px; }
+        .visual { width: 100%; }
+        .prices { width: 100%; }
+        .status { max-width: none; }
+      }
+      @media (max-width: 620px) {
+        .hero { min-height: 76svh; }
+        .hero-inner,
+        .page { width: min(100% - 28px, 1180px); }
+        .hero-copy { font-size: 16px; }
+        .price-legend,
+        .prices { grid-template-columns: 1fr; }
+        .legend-item,
+        .price { border-right: 0; border-bottom: 1px solid var(--line); }
+        .legend-item:last-child,
+        .price:last-child { border-bottom: 0; }
+        .name { font-size: 28px; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="hero">
+      <img class="hero-photo" src="./assets/sol-clinic-storefront.jpg" alt="Fachada de Sol Clinic" />
+      <div class="hero-inner">
+        <div class="eyebrow">Programas LifePlus recomendados</div>
+        <h1>Bienestar natural desde Sol Clinic</h1>
+        <p class="hero-copy">
+          Selección de packs con precio normal, precio ASAP mensual e IP para que cada paciente pueda elegir de forma clara.
+        </p>
+        <div class="hero-actions">
+          <a class="button" href="#programas">Ver programas</a>
+          <a class="button secondary" href="#asap">Qué es ASAP</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="page">
+      <section class="asap-band" id="asap">
+        <div>
+          <div class="eyebrow">Precios</div>
+          <h2>Normal y ASAP no son lo mismo.</h2>
+        </div>
+        <div>
+          <p>
+            ASAP es el programa mensual de LifePlus para envíos automáticos. Al activar un producto o pack de forma recurrente, el cliente obtiene un precio reducido frente al pedido normal.
+          </p>
+          <div class="price-legend">
+            <div class="legend-item">
+              <div class="legend-label">Precio normal</div>
+              <div class="legend-copy">Compra puntual, sin programa mensual.</div>
+            </div>
+            <div class="legend-item">
+              <div class="legend-label">Precio ASAP</div>
+              <div class="legend-copy">Precio reducido al activar el envío mensual.</div>
+            </div>
+            <div class="legend-item">
+              <div class="legend-label">IP</div>
+              <div class="legend-copy">Puntos internacionales asignados por LifePlus.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="catalog" id="programas">
+        <div class="catalog-head">
+          <div>
+            <div class="eyebrow">Catálogo</div>
+            <h2>Programas y packs</h2>
+          </div>
+          <p>
+            Precios y QR contrastados con LifePlus Espana el 7 de mayo de 2026. La Shop activa es `SOUL CLINIC` con `Shop ID SHF7Q6`, y todos los QR generados usan la ruta `S` de shopper.
+          </p>
+        </div>
+        <div class="program-list" id="catalog"></div>
+        <p class="footer-note">
+          QR generados desde URLs de SOUL CLINIC en modo shopper. También se han añadido los packs de suplementos detectados en la búsqueda `pack` de la Shop `S`, excluyendo merchandising y sin usar la ruta `M`.
+        </p>
+      </section>
+    </main>
+
+    <script>
+      const shopBase = "https://ww1.lifeplus.com/SHF7Q6/S/es/es";
+      const items = [
+        { code: "3520", name: "MR Pack - Chocolate", normal: "395,50 €", asap: "366,75 €", ips: "236,25", image: "./assets/lifeplus-products/3520-prodpic_3520_1@2x.jpg", qrCodes: ["3520"], status: "Verificado LifePlus ES" },
+        { code: "3521", name: "MR Pack - Vainilla", normal: "395,50 €", asap: "366,75 €", ips: "236,25", image: "./assets/lifeplus-products/3521-prodpic_3521_1@2x.jpg", qrCodes: ["3521"], status: "Verificado LifePlus ES" },
+        { code: "3522", name: "MR Pack - Vainilla sin edulcorante", normal: "395,50 €", asap: "366,75 €", ips: "236,25", image: "./assets/lifeplus-products/3522-prodpic_3522_1@2x.jpg", qrCodes: ["3522"], status: "Verificado LifePlus ES" },
+        { code: "3523", name: "MR Pack - Chocolate con opciones veganas", normal: "404,75 €", asap: "376,75 €", ips: "241,75", image: "./assets/lifeplus-products/3523-prodpic_3523_1@2x.jpg", qrCodes: ["3523"], status: "Verificado LifePlus ES" },
+        { code: "3490", name: "MR Light Pack - Chocolate con opciones veganas", normal: "393,00 €", asap: "366,25 €", ips: "237,5", image: "./assets/lifeplus-products/3490-prodpic_3490_1@2x.jpg", qrCodes: ["3490"], status: "Añadido desde Shop S · búsqueda pack" },
+        { code: "3491", name: "Women's Special", normal: "149,50 €", asap: "142,00 €", ips: "94", image: "./assets/lifeplus-products/3491-prodpic_3491_1@2x.jpg", qrCodes: ["3491"], status: "Añadido desde Shop S · búsqueda pack" },
+        { code: "3492", name: "Winter Boost Pack", normal: "101,00 €", asap: "96,25 €", ips: "52,25", image: "./assets/lifeplus-products/3492-prodpic_3492_1@2x.jpg", qrCodes: ["3492"], status: "Añadido desde Shop S · búsqueda pack" },
+        { code: "3493", name: "Winter Boost Pack Ultra", normal: "207,50 €", asap: "197,50 €", ips: "115,5", image: "./assets/lifeplus-products/3493-prodpic_3493_1@2x.jpg", qrCodes: ["3493"], status: "Añadido desde Shop S · búsqueda pack" },
+        { code: "3499", name: "Daily Protein Pack - Chocolate", normal: "165,00 €", asap: "150,00 €", ips: "86,75", image: "./assets/lifeplus-products/3499-prodpic_3499_1@2x.jpg", qrCodes: ["3499"], status: "Añadido desde Shop S · búsqueda pack" },
+        { code: "3500", name: "Daily Protein Pack - Vainilla", normal: "165,00 €", asap: "150,00 €", ips: "86,75", image: "./assets/lifeplus-products/3500-prodpic_3500_1@2x.jpg", qrCodes: ["3500"], status: "Añadido desde Shop S · búsqueda pack" },
+        { code: "3501", name: "Daily Protein Pack - Vainilla sin edulcorante", normal: "165,00 €", asap: "150,00 €", ips: "86,75", image: "./assets/lifeplus-products/3501-prodpic_3501_1@2x.jpg", qrCodes: ["3501"], status: "Añadido desde Shop S · búsqueda pack" },
+        { code: "3502", name: "Maintain & Protect 50", normal: "123,00 €", asap: "111,75 €", ips: "75", image: "./assets/lifeplus-products/3502-prodpic_3502_1@2x.jpg", qrCodes: ["3502"], status: "Añadido desde Shop S · búsqueda pack" },
+        { code: "3503", name: "Maintain & Protect 50 Gold", normal: "168,50 €", asap: "155,00 €", ips: "104,5", image: "./assets/lifeplus-products/3503-prodpic_3503_1@2x.jpg", qrCodes: ["3503"], status: "Añadido desde Shop S · búsqueda pack" },
+        { code: "3505", name: "Maintain & Protect 100 Gold", normal: "199,00 €", asap: "183,75 €", ips: "127", image: "./assets/lifeplus-products/3505-prodpic_3505_1@2x.jpg", qrCodes: ["3505"], status: "Corregido desde PDF" },
+        { code: "3504", name: "Maintain & Protect 100", normal: "153,75 €", asap: "140,50 €", ips: "97,5", image: "./assets/lifeplus-products/3504-prodpic_3504_1@2x.jpg", qrCodes: ["3504"], status: "Añadido desde Shop S · búsqueda pack" },
+        { code: "3506", name: "Maintain & Protect 100 Gold Light", normal: "187,50 €", asap: "173,50 €", ips: "122,75", image: "./assets/lifeplus-products/3506-prodpic_3506_1@2x.jpg", qrCodes: ["3506"], status: "Añadido desde Shop S · búsqueda pack" },
+        { code: "3507", name: "Maintain, Protect & Satisfy - Chocolate", normal: "237,00 €", asap: "218,25 €", ips: "135,5", image: "./assets/lifeplus-products/3507-prodpic_3507_1@2x.jpg", qrCodes: ["3507"], status: "Añadido desde Shop S · búsqueda pack" },
+        { code: "3508", name: "Maintain, Protect & Satisfy Gold - Chocolate", normal: "282,50 €", asap: "261,50 €", ips: "165", image: "./assets/lifeplus-products/3508-prodpic_3508_1@2x.jpg", qrCodes: ["3508"], status: "Añadido desde Shop S · búsqueda pack" },
+        { code: "3509", name: "Maintain, Protect & Satisfy - Vainilla", normal: "237,00 €", asap: "218,25 €", ips: "135,5", image: "./assets/lifeplus-products/3509-prodpic_3509_1@2x.jpg", qrCodes: ["3509"], status: "Añadido desde Shop S · búsqueda pack" },
+        { code: "3510", name: "Maintain, Protect & Satisfy Gold - Vainilla", normal: "282,50 €", asap: "261,50 €", ips: "165", image: "./assets/lifeplus-products/3510-prodpic_3510_1@2x.jpg", qrCodes: ["3510"], status: "Añadido desde Shop S · búsqueda pack" },
+        { code: "3512", name: "Maintain, Protect & Satisfy Gold - Vainilla sin edulcorante", normal: "282,50 €", asap: "261,50 €", ips: "165", image: "./assets/lifeplus-products/3512-prodpic_3512_1@2x.jpg", qrCodes: ["3512"], status: "Añadido desde Shop S · búsqueda pack" },
+        { code: "3513", name: "Everyday Wellbeing", normal: "100,25 €", asap: "95,00 €", ips: "65,5", image: "./assets/lifeplus-products/3513-prodpic_3513_1@2x.jpg", qrCodes: ["3513"], status: "Añadido desde Shop S · búsqueda pack" },
+        { code: "3514", name: "Everyday Wellbeing sin yodo", normal: "102,25 €", asap: "97,00 €", ips: "66,25", image: "./assets/lifeplus-products/3514-prodpic_3514_1@2x.jpg", qrCodes: ["3514"], status: "Añadido desde Shop S · búsqueda pack" },
+        { code: "3515", name: "Everyday Wellbeing Gold", normal: "145,50 €", asap: "138,25 €", ips: "95", image: "./assets/lifeplus-products/3515-prodpic_3515_1@2x.jpg", qrCodes: ["3515"], status: "Añadido desde Shop S · búsqueda pack" },
+        { code: "3516", name: "Everyday Wellbeing Gold sin yodo", normal: "147,75 €", asap: "140,00 €", ips: "95,75", image: "./assets/lifeplus-products/3516-prodpic_3516_1@2x.jpg", qrCodes: ["3516"], status: "Añadido desde Shop S · búsqueda pack" },
+        { code: "3517", name: "Everyday Wellbeing Plus", normal: "170,25 €", asap: "158,75 €", ips: "115,5", image: "./assets/lifeplus-products/3517-prodpic_3517_1@2x.jpg", qrCodes: ["3517"], status: "Añadido desde Shop S · búsqueda pack" },
+        { code: "3518", name: "Everyday Wellbeing Plus Gold", normal: "215,75 €", asap: "202,00 €", ips: "145", image: "./assets/lifeplus-products/3518-prodpic_3518_1@2x.jpg", qrCodes: ["3518"], status: "Añadido desde Shop S · búsqueda pack" },
+        { code: "3519", name: "Sport Pack - En bote - Cítricos", normal: "238,00 €", asap: "226,00 €", ips: "134,25", image: "./assets/lifeplus-products/3519-prodpic_3519_1@2x.jpg", qrCodes: ["3519"], status: "Añadido desde Shop S · búsqueda pack" },
+        {
+          code: "Pack manual",
+          name: "Limpieza Colon Básica",
+          normal: "330,35 €",
+          asap: "311,25 €",
+          ips: "190",
+          image: "./assets/lifeplus-products/colon-cleanse-reference.png",
+          overlayImage: "./assets/lifeplus-products/prodpic_3400_1@2x.jpg",
+          overlayLabel: "Proanthenols 100",
+          pending: true,
+          status: "Precios e IP pendientes de recálculo manual",
+          note: "Pack manual con 7 productos. El precio normal, ASAP e IP actuales son provisionales hasta rehacer la suma en la Shop S.",
+          components: [
+            "Colloidal Silver",
+            "Cogelin",
+            "Aloe Vera Caps",
+            "Solis Green Medley",
+            "MSM Plus comprimidos",
+            "Para Balance",
+            "Proanthenols 100"
+          ]
+        },
+        { code: "3434", name: "Be Focused Berry", normal: "82,25 €", asap: "78,25 €", ips: "47,5", image: "./assets/pdf-images/extract-058.png", qrCodes: ["3434"], status: "Lista oficial ES" },
+        { code: "Serie BE", name: "Deporte", normal: "332,00 €", asap: "315,25 €", ips: "170,25", images: ["./assets/pdf-images/extract-074.png","./assets/pdf-images/extract-071.png","./assets/pdf-images/extract-072.png","./assets/pdf-images/extract-073.png"], qrCodes: ["3434","3470","3466","4158"], note: "3434 Be Focused · 3470 Be Sustained · 3466 Be Recharged · 4158 Be Refueled", status: "Verificado por productos" },
+        { code: "4168", name: "Sport Pack Sachet Berry 30 ct", normal: "282,25 €", asap: "268,50 €", ips: "153,25", image: "./assets/lifeplus-products/4168-prodpic_4168_1@2x.jpg", qrCodes: ["4168"], status: "Añadido desde Shop S · búsqueda pack" },
+        { code: "4169", name: "Sport Pack Sachet Citrus 30 ct", normal: "282,25 €", asap: "268,50 €", ips: "153,25", image: "./assets/lifeplus-products/4169-prodpic_4169_1@2x.jpg", qrCodes: ["4169"], status: "Añadido desde Shop S · búsqueda pack" },
+        { code: "Proteínas", name: "Pack proteínas", normal: "356,75 €", asap: "334,00 €", ips: "158,75", images: ["./assets/pdf-images/extract-103.png","./assets/pdf-images/extract-105.png","./assets/pdf-images/extract-106.png","./assets/pdf-images/extract-107.png"], qrCodes: ["3464","3530","3531","3532"], note: "3464 Vegan Protein · 3530 Triple Protein Chocolate · 3531 Triple Protein Vainilla · 3532 Triple Protein sin edulcorante", status: "Verificado por productos" }
+      ];
+
+      const catalog = document.getElementById("catalog");
+      const groups = [
+        {
+          title: "MR y Control de Peso",
+          eyebrow: "Familia",
+          match: (item) => item.code === "3490" || ["3520","3521","3522","3523"].includes(item.code) || item.name.includes("MR Pack")
+        },
+        {
+          title: "Maintain & Protect",
+          eyebrow: "Familia",
+          match: (item) => item.name.includes("Maintain") || item.name.includes("Everyday Wellbeing")
+        },
+        {
+          title: "Proteína y Deporte",
+          eyebrow: "Familia",
+          match: (item) => item.name.includes("Protein") || item.name.includes("Sport Pack") || item.code === "Serie BE" || item.code === "Proteínas" || item.code === "3434" || item.name.includes("Be Focused")
+        },
+        {
+          title: "Protocolos Manuales",
+          eyebrow: "Familia",
+          match: (item) => item.code === "Pack manual" || item.name.includes("Colon")
+        },
+        {
+          title: "Especiales",
+          eyebrow: "Familia",
+          match: () => true
+        }
+      ];
+
+      const rendered = new Set();
+      groups.forEach((group) => {
+        const groupItems = items.filter((item) => !rendered.has(item.code) && group.match(item));
+        if (!groupItems.length) return;
+
+        const heading = document.createElement("div");
+        heading.className = "group-title";
+        heading.innerHTML = `<div class="eyebrow">${group.eyebrow}</div><h3>${group.title}</h3>`;
+        catalog.appendChild(heading);
+
+        groupItems.forEach((item) => {
+          rendered.add(item.code);
+        const row = document.createElement("article");
+        row.className = "program";
+        const qrCodes = item.qrCodes || [];
+        const qrMarkup = qrCodes.length > 1
+          ? `<div class="qr-set">${qrCodes.map((code) => `<a class="qr" href="${shopBase}/product-details/${code}" target="_blank" rel="noreferrer"><img src="./assets/qrs/qr-${code}.png" alt="QR ${code} SOUL CLINIC"><span>${code}</span></a>`).join("")}</div>`
+          : qrCodes.length === 1
+            ? `<a class="qr" href="${shopBase}/product-details/${qrCodes[0]}" target="_blank" rel="noreferrer"><img src="./assets/qrs/qr-${qrCodes[0]}.png" alt="QR ${qrCodes[0]} SOUL CLINIC"><span>${qrCodes[0]}</span></a>`
+            : `<a class="qr" href="${shopBase}" target="_blank" rel="noreferrer"><img src="./assets/qrs/qr-shop.png" alt="QR tienda SOUL CLINIC"><span>Shop</span></a>`;
+        const visual = item.images
+          ? `<div class="visual"><div class="visual-grid">${item.images.map((src) => `<img src="${src}" alt="${item.name}">`).join("")}</div></div>`
+          : item.visualLabel
+            ? `<div class="visual pack-card"><div class="pack-card-code">${item.code}</div><div class="pack-card-name">${item.name}</div><div class="pack-card-meta">${item.visualLabel}</div></div>`
+          : item.overlayImage
+            ? `<div class="visual composite"><img class="base-image" src="${item.image}" alt="${item.name}"><div class="overlay-card"><img src="${item.overlayImage}" alt="${item.overlayLabel}"><span>${item.overlayLabel}</span></div></div>`
+            : `<div class="visual"><img src="${item.image}" alt="${item.name}"></div>`;
+        row.innerHTML = `
+          ${visual}
+          <div>
+            <div class="code">${item.code}</div>
+            <div class="name">${item.name}</div>
+            ${item.note ? `<div class="note">${item.note}</div>` : ""}
+            ${item.components ? `<div class="components">${item.components.map((component) => `<span class="component-pill">${component}</span>`).join("")}</div>` : ""}
+          </div>
+          <div class="prices">
+            <div class="price"><span>Precio normal</span><strong>${item.normal}</strong></div>
+            <div class="price"><span>Precio ASAP</span><strong>${item.asap}</strong></div>
+            <div class="price"><span>IP</span><strong>${item.ips}</strong></div>
+          </div>
+          <div>
+            ${qrMarkup}
+            <div class="status${item.pending ? " pending" : ""}" style="margin-top: 12px;">${item.status}</div>
+          </div>
+        `;
+        catalog.appendChild(row);
+        });
+      });
+    </script>
+  </body>
+</html>
