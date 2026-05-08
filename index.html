@@ -45,7 +45,7 @@
         width: 100%;
         height: 100%;
         object-fit: cover;
-        object-position: 52% 68%;
+        object-position: 52% 85%;
       }
       .hero::after {
         content: "";
@@ -303,6 +303,7 @@
         font-weight: 900;
         line-height: 1.25;
         text-decoration: none;
+        cursor: pointer;
       }
       .qr img {
         width: 108px;
@@ -311,10 +312,19 @@
         border: 1px solid var(--green);
         background: var(--paper);
         padding: 6px;
+        transition: transform 160ms ease, background-color 160ms ease, box-shadow 160ms ease;
       }
       .qr span {
         display: block;
         margin-top: 7px;
+      }
+      .qr .qr-label {
+        margin-top: 4px;
+        color: var(--green);
+        font-size: 10px;
+        font-weight: 900;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
       }
       .qr-set {
         display: grid;
@@ -330,7 +340,11 @@
         margin-top: 4px;
         font-size: 10px;
       }
-      .qr:hover img { background-color: rgba(7, 63, 53, 0.08); }
+      .qr:hover img {
+        background-color: rgba(7, 63, 53, 0.08);
+        transform: translateY(-2px);
+        box-shadow: 0 8px 18px rgba(7, 63, 53, 0.12);
+      }
       .code {
         color: var(--wood);
         font-size: 12px;
@@ -611,10 +625,10 @@
         row.className = "program";
         const qrCodes = item.qrCodes || [];
         const qrMarkup = qrCodes.length > 1
-          ? `<div class="qr-set">${qrCodes.map((code) => `<a class="qr" href="${shopBase}/product-details/${code}" target="_blank" rel="noreferrer"><img src="./assets/qrs/qr-${code}.png" alt="QR ${code} SOUL CLINIC"><span>${code}</span></a>`).join("")}</div>`
+          ? `<div class="qr-set">${qrCodes.map((code) => `<a class="qr" href="${shopBase}/product-details/${code}" target="_blank" rel="noreferrer" aria-label="Abrir pack ${code}" title="Abrir pack ${code}"><img src="./assets/qrs/qr-${code}.png" alt="QR ${code} SOUL CLINIC"><span>${code}</span><span class="qr-label">Abrir</span></a>`).join("")}</div>`
           : qrCodes.length === 1
-            ? `<a class="qr" href="${shopBase}/product-details/${qrCodes[0]}" target="_blank" rel="noreferrer"><img src="./assets/qrs/qr-${qrCodes[0]}.png" alt="QR ${qrCodes[0]} SOUL CLINIC"><span>${qrCodes[0]}</span></a>`
-            : `<a class="qr" href="${shopBase}" target="_blank" rel="noreferrer"><img src="./assets/qrs/qr-shop.png" alt="QR tienda SOUL CLINIC"><span>Shop</span></a>`;
+            ? `<a class="qr" href="${shopBase}/product-details/${qrCodes[0]}" target="_blank" rel="noreferrer" aria-label="Abrir pack ${qrCodes[0]}" title="Abrir pack ${qrCodes[0]}"><img src="./assets/qrs/qr-${qrCodes[0]}.png" alt="QR ${qrCodes[0]} SOUL CLINIC"><span>${qrCodes[0]}</span><span class="qr-label">Abrir</span></a>`
+            : `<a class="qr" href="${shopBase}" target="_blank" rel="noreferrer" aria-label="Abrir tienda SOUL CLINIC" title="Abrir tienda SOUL CLINIC"><img src="./assets/qrs/qr-shop.png" alt="QR tienda SOUL CLINIC"><span>Shop</span><span class="qr-label">Abrir</span></a>`;
         const visual = item.images
           ? `<div class="visual"><div class="visual-grid">${item.images.map((src) => `<img src="${src}" alt="${item.name}">`).join("")}</div></div>`
           : item.visualLabel
