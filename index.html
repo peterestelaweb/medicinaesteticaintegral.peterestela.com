@@ -204,13 +204,6 @@
         align-items: center;
         padding: 24px 0;
         border-bottom: 1px solid var(--line);
-        cursor: pointer;
-        transition: background 180ms ease, padding-left 180ms ease, transform 180ms ease;
-      }
-      .program:hover {
-        background: rgba(7, 63, 53, 0.045);
-        padding-left: 12px;
-        transform: translateY(-1px);
       }
       .visual {
         width: 190px;
@@ -220,6 +213,15 @@
         display: grid;
         place-items: center;
         padding: 10px;
+      }
+      .visual-link {
+        text-decoration: none;
+        cursor: pointer;
+        transition: transform 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
+      }
+      .visual-link:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 18px rgba(7, 63, 53, 0.12);
       }
       .visual img {
         display: block;
@@ -633,13 +635,18 @@
           : qrCodes.length === 1
             ? `<a class="qr" href="${shopBase}/product-details/${qrCodes[0]}" target="_blank" rel="noreferrer" aria-label="Abrir pack ${qrCodes[0]}" title="Abrir pack ${qrCodes[0]}"><img src="./assets/qrs/qr-${qrCodes[0]}.png" alt="QR ${qrCodes[0]} SOUL CLINIC"><span>${qrCodes[0]}</span><span class="qr-label">Abrir</span></a>`
             : `<a class="qr" href="${shopBase}" target="_blank" rel="noreferrer" aria-label="Abrir tienda SOUL CLINIC" title="Abrir tienda SOUL CLINIC"><img src="./assets/qrs/qr-shop.png" alt="QR tienda SOUL CLINIC"><span>Shop</span><span class="qr-label">Abrir</span></a>`;
-        const visual = item.images
-          ? `<div class="visual"><div class="visual-grid">${item.images.map((src) => `<img src="${src}" alt="${item.name}">`).join("")}</div></div>`
+        const visualInner = item.images
+          ? `<div class="visual-grid">${item.images.map((src) => `<img src="${src}" alt="${item.name}">`).join("")}</div>`
           : item.visualLabel
-            ? `<div class="visual pack-card"><div class="pack-card-code">${item.code}</div><div class="pack-card-name">${item.name}</div><div class="pack-card-meta">${item.visualLabel}</div></div>`
+            ? `<div class="pack-card-code">${item.code}</div><div class="pack-card-name">${item.name}</div><div class="pack-card-meta">${item.visualLabel}</div>`
+            : item.overlayImage
+              ? `<div class="visual composite"><img class="base-image" src="${item.image}" alt="${item.name}"><div class="overlay-card"><img src="${item.overlayImage}" alt="${item.overlayLabel}"><span>${item.overlayLabel}</span></div></div>`
+              : `<img src="${item.image}" alt="${item.name}">`;
+        const visual = item.images || item.visualLabel
+          ? `<a class="visual visual-link ${item.visualLabel ? "pack-card" : ""}" href="${shopBase}/product-details/${primaryCode}" target="_blank" rel="noreferrer" aria-label="Abrir ${item.name}" title="Abrir ${item.name}">${visualInner}</a>`
           : item.overlayImage
-            ? `<div class="visual composite"><img class="base-image" src="${item.image}" alt="${item.name}"><div class="overlay-card"><img src="${item.overlayImage}" alt="${item.overlayLabel}"><span>${item.overlayLabel}</span></div></div>`
-            : `<div class="visual"><img src="${item.image}" alt="${item.name}"></div>`;
+            ? `<a class="visual visual-link composite" href="${shopBase}/product-details/${primaryCode}" target="_blank" rel="noreferrer" aria-label="Abrir ${item.name}" title="Abrir ${item.name}">${visualInner}</a>`
+            : `<a class="visual visual-link" href="${shopBase}/product-details/${primaryCode}" target="_blank" rel="noreferrer" aria-label="Abrir ${item.name}" title="Abrir ${item.name}">${visualInner}</a>`;
         row.innerHTML = `
           ${visual}
           <div>
@@ -658,15 +665,6 @@
             <div class="status${item.pending ? " pending" : ""}" style="margin-top: 12px;">${item.status}</div>
           </div>
         `;
-        row.addEventListener("click", (event) => {
-          if (event.target.closest("a")) return;
-          window.open(row.dataset.href, "_blank", "noreferrer");
-        });
-        row.addEventListener("keydown", (event) => {
-          if (event.key !== "Enter" && event.key !== " ") return;
-          event.preventDefault();
-          window.open(row.dataset.href, "_blank", "noreferrer");
-        });
         catalog.appendChild(row);
         });
       });
