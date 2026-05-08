@@ -204,6 +204,13 @@
         align-items: center;
         padding: 24px 0;
         border-bottom: 1px solid var(--line);
+        cursor: pointer;
+        transition: background 180ms ease, padding-left 180ms ease, transform 180ms ease;
+      }
+      .program:hover {
+        background: rgba(7, 63, 53, 0.045);
+        padding-left: 12px;
+        transform: translateY(-1px);
       }
       .visual {
         width: 190px;
@@ -428,12 +435,6 @@
       .hero-inner > *:nth-child(2) { animation-delay: 80ms; }
       .hero-inner > *:nth-child(3) { animation-delay: 150ms; }
       .hero-inner > *:nth-child(4) { animation-delay: 220ms; }
-      .program { transition: background 180ms ease, padding-left 180ms ease; }
-      .program:hover {
-        background: rgba(7, 63, 53, 0.045);
-        padding-left: 12px;
-      }
-
       @media (max-width: 980px) {
         .asap-band,
         .catalog-head,
@@ -623,7 +624,10 @@
           rendered.add(item.code);
         const row = document.createElement("article");
         row.className = "program";
+        row.tabIndex = 0;
         const qrCodes = item.qrCodes || [];
+        const primaryCode = qrCodes[0] || item.code;
+        row.dataset.href = `${shopBase}/product-details/${primaryCode}`;
         const qrMarkup = qrCodes.length > 1
           ? `<div class="qr-set">${qrCodes.map((code) => `<a class="qr" href="${shopBase}/product-details/${code}" target="_blank" rel="noreferrer" aria-label="Abrir pack ${code}" title="Abrir pack ${code}"><img src="./assets/qrs/qr-${code}.png" alt="QR ${code} SOUL CLINIC"><span>${code}</span><span class="qr-label">Abrir</span></a>`).join("")}</div>`
           : qrCodes.length === 1
@@ -654,6 +658,15 @@
             <div class="status${item.pending ? " pending" : ""}" style="margin-top: 12px;">${item.status}</div>
           </div>
         `;
+        row.addEventListener("click", (event) => {
+          if (event.target.closest("a")) return;
+          window.open(row.dataset.href, "_blank", "noreferrer");
+        });
+        row.addEventListener("keydown", (event) => {
+          if (event.key !== "Enter" && event.key !== " ") return;
+          event.preventDefault();
+          window.open(row.dataset.href, "_blank", "noreferrer");
+        });
         catalog.appendChild(row);
         });
       });
