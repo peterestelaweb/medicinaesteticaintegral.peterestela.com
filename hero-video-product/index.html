@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SOULCLINIC x LifePlus Product</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      html,
+      body {
+        margin: 0;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #10271f;
+        font-family: "Manrope", sans-serif;
+      }
+
+      #product-hero {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background:
+          radial-gradient(circle at 78% 14%, rgba(224, 255, 236, 0.16), transparent 28%),
+          linear-gradient(135deg, #11291f 0%, #244938 100%);
+      }
+
+      .backdrop {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+      }
+
+      .backdrop img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        filter: saturate(0.9) brightness(0.72);
+      }
+
+      .backdrop.green img {
+        object-position: center 42%;
+      }
+
+      .backdrop.product img {
+        object-position: center 52%;
+      }
+
+      .backdrop.botanical img {
+        object-position: center 50%;
+      }
+
+      .backdrop::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+          linear-gradient(90deg, rgba(17, 41, 31, 0.9) 0%, rgba(17, 41, 31, 0.5) 38%, rgba(17, 41, 31, 0.3) 100%),
+          linear-gradient(180deg, rgba(22, 68, 48, 0.12), rgba(8, 20, 15, 0.34));
+      }
+
+      .content {
+        position: absolute;
+        inset: 0;
+        z-index: 10;
+        display: grid;
+        grid-template-columns: 1.05fr 0.95fr;
+        padding: 112px 120px;
+        box-sizing: border-box;
+      }
+
+      .left {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 22px;
+        color: #f9f7f1;
+      }
+
+      .eyebrow {
+        font-size: 18px;
+        font-weight: 800;
+        letter-spacing: 0.28em;
+        text-transform: uppercase;
+        color: #bad8bf;
+      }
+
+      .title {
+        margin: 0;
+        max-width: 760px;
+        font-family: "Cormorant Garamond", serif;
+        font-size: 142px;
+        line-height: 0.9;
+        font-weight: 600;
+      }
+
+      .title .small {
+        display: block;
+        font-size: 42px;
+        line-height: 1.2;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: rgba(249, 247, 241, 0.74);
+        margin-bottom: 16px;
+        font-family: "Manrope", sans-serif;
+      }
+
+      .description {
+        max-width: 640px;
+        margin: 0;
+        color: rgba(249, 247, 241, 0.86);
+        font-size: 28px;
+        line-height: 1.5;
+      }
+
+      .pill-row {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-top: 4px;
+      }
+
+      .pill {
+        padding: 12px 18px;
+        border: 1px solid rgba(186, 216, 191, 0.26);
+        background: rgba(255, 255, 255, 0.08);
+        color: #dceadf;
+        font-size: 16px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .right {
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+      }
+
+      .product-card {
+        position: relative;
+        width: 520px;
+        padding: 34px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background: rgba(255, 255, 255, 0.08);
+        backdrop-filter: blur(18px);
+        box-shadow: 0 28px 60px rgba(4, 16, 11, 0.26);
+      }
+
+      .product-card::before {
+        content: "";
+        position: absolute;
+        inset: 20px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+      }
+
+      .product-photo {
+        width: 100%;
+        height: 330px;
+        object-fit: cover;
+        object-position: center 48%;
+        border-radius: 2px;
+      }
+
+      .meta {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        gap: 18px;
+        margin-top: 22px;
+        color: #f9f7f1;
+      }
+
+      .meta strong {
+        display: block;
+        font-size: 18px;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+      }
+
+      .meta span {
+        display: block;
+        margin-top: 6px;
+        color: rgba(249, 247, 241, 0.9);
+        font-size: 15px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .seal {
+        display: grid;
+        place-items: center;
+        width: 106px;
+        height: 106px;
+        border-radius: 999px;
+        border: 1px solid rgba(186, 216, 191, 0.32);
+        color: #bad8bf;
+        font-size: 20px;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+    </style>
+  </head>
+  <body>
+      <div
+        id="product-hero"
+        data-composition-id="product-hero"
+      data-width="1920"
+      data-height="1080"
+      data-start="0"
+      data-duration="10"
+    >
+      <div id="green-bg" class="backdrop green clip" data-layout-allow-overflow data-start="0" data-duration="3.4" data-track-index="0">
+        <img src="./assets/scene-06-green-cream.png" alt="" />
+      </div>
+      <div id="product-bg" class="backdrop product clip" data-layout-allow-overflow data-start="2.8" data-duration="3.6" data-track-index="1">
+        <img src="./assets/scene-01-product.png" alt="" />
+      </div>
+      <div id="botanical-bg" class="backdrop botanical clip" data-layout-allow-overflow data-start="5.6" data-duration="4.4" data-track-index="2">
+        <img src="./assets/scene-03-botanical.png" alt="" />
+      </div>
+
+      <div class="content">
+        <div class="left">
+          <div id="eyebrow" class="eyebrow">SOULCLINIC integra LifePlus</div>
+          <h1 id="title" class="title">
+            <span class="small">Ritual premium</span>
+            Belleza clínica y nutrición diaria.
+          </h1>
+          <p id="description" class="description">
+            Tratamiento en cabina, continuidad en casa y una estética vegetal más ligada a producto, textura y resultado.
+          </p>
+          <div id="pills" class="pill-row">
+            <div class="pill">SOULCLINIC</div>
+            <div class="pill">LifePlus</div>
+            <div class="pill">Packs de bienestar</div>
+          </div>
+        </div>
+
+        <div class="right">
+          <div id="product-card" class="product-card">
+            <img class="product-photo" src="./assets/lifeplus-product.jpg" alt="" />
+            <div class="meta">
+              <div>
+                <strong>LifePlus en SOULCLINIC</strong>
+                <span>Selección alineada con la clínica</span>
+              </div>
+              <div class="seal">LP</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <script>
+        window.__timelines = window.__timelines || {};
+        const tl = gsap.timeline({ paused: true });
+
+        gsap.set(["#green-bg", "#product-bg", "#botanical-bg"], { opacity: 0 });
+
+        tl.to("#green-bg", { opacity: 1, duration: 0.7, ease: "power2.out" }, 0);
+        tl.fromTo("#green-bg img", { scale: 1.09 }, { scale: 1.02, duration: 3.4, ease: "none" }, 0);
+
+        tl.to("#product-bg", { opacity: 1, duration: 0.8, ease: "power2.out" }, 2.8);
+        tl.to("#green-bg", { opacity: 0, duration: 0.8, ease: "power2.inOut" }, 2.8);
+        tl.fromTo("#product-bg img", { scale: 1.11 }, { scale: 1.01, duration: 3.6, ease: "none" }, 2.8);
+
+        tl.to("#botanical-bg", { opacity: 1, duration: 0.9, ease: "power2.out" }, 5.6);
+        tl.to("#product-bg", { opacity: 0, duration: 0.9, ease: "power2.inOut" }, 5.6);
+        tl.fromTo("#botanical-bg img", { scale: 1.08 }, { scale: 1.01, duration: 4.4, ease: "none" }, 5.6);
+
+        tl.fromTo("#eyebrow", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55, ease: "power2.out" }, 0.3);
+        tl.fromTo("#title", { y: 28, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9, ease: "power3.out" }, 0.42);
+        tl.fromTo("#description", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, ease: "power2.out" }, 0.9);
+        tl.fromTo("#pills", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.65, ease: "power2.out" }, 1.05);
+        tl.fromTo("#product-card", { x: 36, opacity: 0, scale: 0.96 }, { x: 0, opacity: 1, scale: 1, duration: 0.9, ease: "power3.out" }, 0.75);
+
+        window.__timelines["product-hero"] = tl;
+      </script>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SOULCLINIC x LifePlus Editorial</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      html,
+      body {
+        margin: 0;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #0c241f;
+        font-family: "Manrope", sans-serif;
+      }
+
+      #editorial-hero {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background:
+          radial-gradient(circle at top right, rgba(247, 233, 206, 0.18), transparent 34%),
+          linear-gradient(135deg, #08251f 0%, #0b332b 48%, #1c4d41 100%);
+      }
+
+      .frame,
+      .wash,
+      .grain,
+      .brand-lockup {
+        position: absolute;
+        inset: 0;
+      }
+
+      .frame {
+        overflow: hidden;
+      }
+
+      .frame img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        filter: saturate(0.86) contrast(1.02) brightness(0.8);
+        transform: scale(1.05);
+      }
+
+      .frame.product img {
+        object-position: center 48%;
+      }
+
+      .frame.botanical img {
+        object-position: center 65%;
+      }
+
+      .frame.mask img {
+        object-position: center 35%;
+      }
+
+      .frame::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+          linear-gradient(90deg, rgba(8, 37, 31, 0.78) 0%, rgba(8, 37, 31, 0.42) 42%, rgba(8, 37, 31, 0.2) 100%),
+          linear-gradient(180deg, rgba(247, 233, 206, 0.05), rgba(8, 37, 31, 0.35));
+      }
+
+      .wash {
+        background:
+          radial-gradient(circle at 16% 22%, rgba(247, 233, 206, 0.1), transparent 20%),
+          linear-gradient(180deg, rgba(243, 233, 214, 0.08), rgba(243, 233, 214, 0));
+        z-index: 5;
+        mix-blend-mode: screen;
+      }
+
+      .grain {
+        z-index: 30;
+        opacity: 0.12;
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+        background-size: 4px 4px;
+      }
+
+      .copy-shell {
+        position: absolute;
+        inset: 0;
+        z-index: 20;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 22px;
+        padding: 128px 140px;
+        box-sizing: border-box;
+        color: #fff9f0;
+      }
+
+      .eyebrow {
+        font-size: 19px;
+        font-weight: 700;
+        letter-spacing: 0.28em;
+        text-transform: uppercase;
+        color: #f2dcc0;
+      }
+
+      .title {
+        max-width: 960px;
+        margin: 0;
+        font-family: "Cormorant Garamond", serif;
+        font-size: 156px;
+        line-height: 0.9;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+      }
+
+      .divider {
+        width: 168px;
+        height: 1px;
+        background: linear-gradient(90deg, rgba(230, 207, 173, 0.95), rgba(230, 207, 173, 0));
+      }
+
+      .subtitle {
+        max-width: 720px;
+        margin: 0;
+        color: rgba(255, 249, 240, 0.9);
+        font-size: 30px;
+        line-height: 1.45;
+        font-weight: 500;
+      }
+
+      .brand-row {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        margin-top: 14px;
+        color: rgba(255, 249, 240, 0.84);
+        font-size: 24px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+
+      .brand-row .dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 999px;
+        background: #d9c29a;
+      }
+
+      .brand-lockup {
+        z-index: 25;
+        display: flex;
+        justify-content: flex-end;
+        align-items: flex-start;
+        padding: 84px 88px;
+        box-sizing: border-box;
+      }
+
+      .brand-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 14px;
+        padding: 12px 18px;
+        border: 1px solid rgba(255, 249, 240, 0.18);
+        background: rgba(8, 37, 31, 0.24);
+        backdrop-filter: blur(16px);
+      }
+
+      .brand-chip img {
+        width: 64px;
+        height: 64px;
+        object-fit: cover;
+        opacity: 0.9;
+      }
+
+      .brand-chip .text {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+      }
+
+      .brand-chip .text strong {
+        color: #fff9f0;
+        font-size: 18px;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+      }
+
+      .brand-chip .text span {
+        color: rgba(255, 249, 240, 0.88);
+        font-size: 13px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+    </style>
+  </head>
+  <body>
+      <div
+        id="editorial-hero"
+        data-composition-id="editorial-hero"
+      data-width="1920"
+      data-height="1080"
+      data-start="0"
+      data-duration="10"
+    >
+      <div id="frame-product" class="frame product clip" data-layout-allow-overflow data-start="0" data-duration="3.4" data-track-index="0">
+        <img src="./assets/scene-01-product.png" alt="" />
+      </div>
+      <div id="frame-botanical" class="frame botanical clip" data-layout-allow-overflow data-start="2.6" data-duration="3.4" data-track-index="1">
+        <img src="./assets/scene-03-botanical.png" alt="" />
+      </div>
+      <div id="frame-mask" class="frame mask clip" data-layout-allow-overflow data-start="5.2" data-duration="4.8" data-track-index="2">
+        <img src="./assets/scene-07-mask.png" alt="" />
+      </div>
+
+      <div class="wash"></div>
+      <div class="grain"></div>
+
+      <div class="copy-shell">
+        <div id="eyebrow" class="eyebrow">SOULCLINIC x LifePlus</div>
+        <h1 id="title" class="title">Rituales de bienestar natural.</h1>
+        <div id="divider" class="divider"></div>
+        <p id="subtitle" class="subtitle">
+          Clínica estética y packs LifePlus en una experiencia serena, limpia y contemporánea.
+        </p>
+        <div id="brand-row" class="brand-row">
+          <span>SOULCLINIC</span>
+          <span class="dot"></span>
+          <span>LifePlus</span>
+        </div>
+      </div>
+
+      <div class="brand-lockup">
+        <div id="brand-chip" class="brand-chip">
+          <img src="./assets/soulclinic-logo.jpg" alt="" />
+          <div class="text">
+            <strong>SOULCLINIC</strong>
+            <span>Con selección LifePlus</span>
+          </div>
+        </div>
+      </div>
+
+      <script>
+        window.__timelines = window.__timelines || {};
+        const tl = gsap.timeline({ paused: true });
+
+        gsap.set(["#frame-product", "#frame-botanical", "#frame-mask"], { opacity: 0 });
+        gsap.set(["#eyebrow", "#title", "#divider", "#subtitle", "#brand-row", "#brand-chip"], { opacity: 0 });
+
+        tl.to("#frame-product", { opacity: 1, duration: 0.7, ease: "power2.out" }, 0);
+        tl.fromTo("#frame-product img", { scale: 1.12 }, { scale: 1.02, duration: 3.4, ease: "none" }, 0);
+
+        tl.to("#frame-botanical", { opacity: 1, duration: 0.8, ease: "power2.out" }, 2.6);
+        tl.to("#frame-product", { opacity: 0, duration: 0.8, ease: "power2.inOut" }, 2.6);
+        tl.fromTo("#frame-botanical img", { scale: 1.12 }, { scale: 1.01, duration: 3.4, ease: "none" }, 2.6);
+
+        tl.to("#frame-mask", { opacity: 1, duration: 0.85, ease: "power2.out" }, 5.2);
+        tl.to("#frame-botanical", { opacity: 0, duration: 0.85, ease: "power2.inOut" }, 5.2);
+        tl.fromTo("#frame-mask img", { scale: 1.1 }, { scale: 1.01, duration: 4.8, ease: "none" }, 5.2);
+
+        tl.fromTo("#eyebrow", { y: 28, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: "power3.out" }, 0.25);
+        tl.fromTo("#title", { y: 42, opacity: 0 }, { y: 0, opacity: 1, duration: 0.95, ease: "power3.out" }, 0.38);
+        tl.fromTo("#divider", { scaleX: 0, transformOrigin: "left center", opacity: 0 }, { scaleX: 1, opacity: 1, duration: 0.65, ease: "power2.out" }, 0.78);
+        tl.fromTo("#subtitle", { y: 26, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, ease: "power2.out" }, 0.95);
+        tl.fromTo("#brand-row", { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: "power2.out" }, 1.1);
+        tl.fromTo("#brand-chip", { y: -18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, ease: "power2.out" }, 0.55);
+
+        tl.to("#title", { opacity: 0.9, duration: 0.6, ease: "power1.out" }, 7.8);
+        tl.to("#subtitle", { opacity: 0.78, duration: 0.6, ease: "power1.out" }, 7.8);
+
+        window.__timelines["editorial-hero"] = tl;
+      </script>
+    </div>
+  </body>
+</html>

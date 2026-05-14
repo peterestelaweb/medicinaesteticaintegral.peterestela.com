@@ -1,3 +1,11 @@
 .DS_Store
+.DS_Store
+**/.DS_Store
 .env.local
 .env
+
+# Local Netlify folder
+.netlify
+
+# Local Codex workspace files
+.codex/
