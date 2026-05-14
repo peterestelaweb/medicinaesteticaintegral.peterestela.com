@@ -39,12 +39,18 @@
         overflow: hidden;
         background: var(--green);
       }
+      .hero video.hero-video,
       .hero img.hero-photo {
         position: absolute;
         inset: 0;
         width: 100%;
         height: 100%;
         object-fit: cover;
+      }
+      .hero video.hero-video {
+        object-position: center center;
+      }
+      .hero img.hero-photo {
         object-position: 52% 85%;
       }
       .hero::after {
@@ -465,7 +471,17 @@
   </head>
   <body>
     <header class="hero">
-      <img class="hero-photo" src="./assets/sol-clinic-storefront.jpg" alt="Fachada de SOUL CLINIC" />
+      <video
+        class="hero-video"
+        autoplay
+        muted
+        loop
+        playsinline
+        poster="./assets/hero-product-poster.jpg"
+        aria-label="Video de hero de SOUL CLINIC y LifePlus"
+      >
+        <source src="./assets/hero-product.mp4" type="video/mp4" />
+      </video>
       <div class="hero-inner">
         <div class="eyebrow">Programas LifePlus recomendados</div>
         <h1>Bienestar natural desde SOUL CLINIC</h1>
