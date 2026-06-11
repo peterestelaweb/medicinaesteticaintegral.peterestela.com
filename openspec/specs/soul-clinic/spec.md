@@ -82,6 +82,25 @@ Manual pack references MUST preserve the documented composition and must not inv
 - THEN the documented 7-product composition MUST be preserved
 - AND the customer CTA MAY point to the verified `SHF7Q6` saved cart when the native pack is unavailable
 
+### Requirement: ADAR program labelling
+MR and MR Light packs MUST show the `Programa ADAR` note in the same product-note position used by the shared LifePlus catalog pattern.
+
+#### Scenario: MR pack ADAR display
+- GIVEN the catalog renders product codes `3490`, `3520`, `3521`, `3522`, and `3523`
+- WHEN a customer views those rows
+- THEN each row MUST display the note `Programa ADAR`
+- AND the note MUST not be misspelled as `Programa DAR` or `Programa DART`
+
+### Requirement: Colon cleanse image quality
+The manual colon cleanse row MUST use the clean product-composition image instead of a screenshot with embedded QR or price text.
+
+#### Scenario: Clean colon image
+- GIVEN the catalog renders `Limpieza Colon Basica`
+- WHEN the product image is loaded
+- THEN it MUST use `assets/lifeplus-products/colon-cleanse-pack-clean.png`
+- AND the row MUST not rely on nested visual overlays such as `overlayImage`, `.base-image`, or `.overlay-card`
+- AND the image MUST remain compatible with the Soul Clinic visual theme
+
 ### Requirement: Operational reference docs
 The project MUST keep the deployment and verification notes as authoritative operational references.
 
@@ -107,7 +126,43 @@ Key project knowledge MUST be recorded in OpenSpec so future work can rely on it
 - Member path: `M`
 - Live site: `https://soulclinic.peterestela.com`
 - Entry file: `index.html`
+- GitHub repository: `https://github.com/peterestelaweb/soulcliniic.peterestela.com.git`
+- FTP deployment: GitHub Actions workflow `.github/workflows/deploy-ftp.yml`
+- Last verified deploy for this migration: commit `a8cc564`, Actions run `27380832708`, status `success`
+- Manual colon cart URL: `https://ww1.lifeplus.com/SHF7Q6/S/es/es/view-cart?cart=341801342601348301340301353801340001348001`
+- Manual colon pack pricing in Soul Clinic context:
+  - normal `330,35 €`
+  - ASAP `311,25 €`
+  - IP `190`
+- Shared improvements imported from Centro de Salud Integral 360:
+  - `Programa ADAR` labels for MR/MR Light
+  - clean colon cleanse product image
+  - saved-cart QR for the manual colon pack
 - Current working docs:
   - `QR_VERIFICATION.md`
   - `SHOP_REFERENCE.md`
   - `FTP_DEPLOY.md`
+
+## Operational History
+
+### 2026-06-12 — Migration from Centro de Salud Integral 360
+
+The user requested that improvements made in `/Users/maykacenteno/Development/CENTRO DE SALUD INTEGRAL 360` be transferred to this separate Soul Clinic project while preserving Soul Clinic branding and its different LifePlus shop ID.
+
+Actions applied:
+- Preserved shop `SHF7Q6` and customer path `S`.
+- Added `Programa ADAR` to MR/MR Light product rows: `3490`, `3520`, `3521`, `3522`, `3523`.
+- Added clean colon image `assets/lifeplus-products/colon-cleanse-pack-clean.png`.
+- Removed the previous nested overlay approach (`overlayImage`, `.base-image`, `.overlay-card`) from the colon row rendering.
+- Added/used saved-cart QR `assets/qrs/qr-colon-cleanse-shf7q6-cart.png`.
+- Documented the manual pack exception in `QR_VERIFICATION.md` and `SHOP_REFERENCE.md`.
+- Kept Soul Clinic colon values distinct from Centro de Salud:
+  - Soul Clinic: normal `330,35 €`, ASAP `311,25 €`, IP `190`.
+  - Centro de Salud: normal `406,00 €`, ASAP `383,00 €`, IP `238,75`.
+
+Verification performed:
+- `index.html` parsed successfully with Python `HTMLParser`.
+- Local render served at `http://localhost:4175`.
+- Chrome/Playwright verified `Programa ADAR` was present and `Limpieza Colon Basica` used `colon-cleanse-pack-clean.png` with `nestedVisuals = 0`.
+- Git commit `a8cc564 Add Soul Clinic ADAR labels and colon cleanse updates` was pushed to `main`.
+- GitHub Actions deploy run `27380832708` completed with `success`.
