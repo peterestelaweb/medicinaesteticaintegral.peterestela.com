@@ -10,6 +10,7 @@ Enlaces base de trabajo:
 Nota:
 
 - Toda URL de producto, carrito o flujo de compra que preparemos para Sol Clinic debe salir de esta Shop.
+- El pack manual `Limpieza Colon Basica` usa un carrito guardado bajo `SHF7Q6` porque no existe como pack nativo en LifePlus.
 
 ## Pack manual pendiente
 
@@ -29,6 +30,7 @@ Importante:
 
 - El precio, el precio ASAP y los IP de este pack deben recalcularse manualmente.
 - No usar como definitivos los importes antiguos del PDF sin rehacer la suma en la Shop `S`.
+- Enlace validado el `2026-06-11`: `https://ww1.lifeplus.com/SHF7Q6/S/es/es/view-cart?cart=341801342601348301340301353801340001348001`
 
 ## Índice de packs Shop S
 

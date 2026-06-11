@@ -281,33 +281,15 @@
       .visual.composite {
         position: relative;
         overflow: hidden;
-        padding: 0;
         min-height: 190px;
+        padding: 8px;
       }
-      .visual.composite .base-image {
+      .visual.composite > img {
         width: 100%;
         height: 100%;
-        object-fit: cover;
-        object-position: left center;
+        object-fit: contain;
+        object-position: center;
         mix-blend-mode: normal;
-      }
-      .visual.composite .overlay-card {
-        position: absolute;
-        right: 8px;
-        top: 8px;
-        width: 58px;
-        padding: 0;
-        border: 0;
-        background: transparent;
-        box-shadow: none;
-      }
-      .visual.composite .overlay-card img {
-        width: 100%;
-        filter: drop-shadow(0 12px 16px rgba(24, 19, 15, 0.18));
-        mix-blend-mode: multiply;
-      }
-      .visual.composite .overlay-card span {
-        display: none;
       }
       .qr {
         color: var(--green);
@@ -542,11 +524,11 @@
     <script>
       const shopBase = "https://ww1.lifeplus.com/SHF7Q6/S/es/es";
       const items = [
-        { code: "3520", name: "MR Pack - Chocolate", normal: "395,50 €", asap: "366,75 €", ips: "236,25", image: "./assets/lifeplus-products/3520-prodpic_3520_1@2x.jpg", qrCodes: ["3520"], status: "Verificado LifePlus ES" },
-        { code: "3521", name: "MR Pack - Vainilla", normal: "395,50 €", asap: "366,75 €", ips: "236,25", image: "./assets/lifeplus-products/3521-prodpic_3521_1@2x.jpg", qrCodes: ["3521"], status: "Verificado LifePlus ES" },
-        { code: "3522", name: "MR Pack - Vainilla sin edulcorante", normal: "395,50 €", asap: "366,75 €", ips: "236,25", image: "./assets/lifeplus-products/3522-prodpic_3522_1@2x.jpg", qrCodes: ["3522"], status: "Verificado LifePlus ES" },
-        { code: "3523", name: "MR Pack - Chocolate con opciones veganas", normal: "404,75 €", asap: "376,75 €", ips: "241,75", image: "./assets/lifeplus-products/3523-prodpic_3523_1@2x.jpg", qrCodes: ["3523"], status: "Verificado LifePlus ES" },
-        { code: "3490", name: "MR Light Pack - Chocolate con opciones veganas", normal: "393,00 €", asap: "366,25 €", ips: "237,5", image: "./assets/lifeplus-products/3490-prodpic_3490_1@2x.jpg", qrCodes: ["3490"], status: "Añadido desde Shop S · búsqueda pack" },
+        { code: "3520", name: "MR Pack - Chocolate", normal: "395,50 €", asap: "366,75 €", ips: "236,25", image: "./assets/lifeplus-products/3520-prodpic_3520_1@2x.jpg", qrCodes: ["3520"], status: "Verificado LifePlus ES", note: "Programa ADAR" },
+        { code: "3521", name: "MR Pack - Vainilla", normal: "395,50 €", asap: "366,75 €", ips: "236,25", image: "./assets/lifeplus-products/3521-prodpic_3521_1@2x.jpg", qrCodes: ["3521"], status: "Verificado LifePlus ES", note: "Programa ADAR" },
+        { code: "3522", name: "MR Pack - Vainilla sin edulcorante", normal: "395,50 €", asap: "366,75 €", ips: "236,25", image: "./assets/lifeplus-products/3522-prodpic_3522_1@2x.jpg", qrCodes: ["3522"], status: "Verificado LifePlus ES", note: "Programa ADAR" },
+        { code: "3523", name: "MR Pack - Chocolate con opciones veganas", normal: "404,75 €", asap: "376,75 €", ips: "241,75", image: "./assets/lifeplus-products/3523-prodpic_3523_1@2x.jpg", qrCodes: ["3523"], status: "Verificado LifePlus ES", note: "Programa ADAR" },
+        { code: "3490", name: "MR Light Pack - Chocolate con opciones veganas", normal: "393,00 €", asap: "366,25 €", ips: "237,5", image: "./assets/lifeplus-products/3490-prodpic_3490_1@2x.jpg", qrCodes: ["3490"], status: "Añadido desde Shop S · búsqueda pack", note: "Programa ADAR" },
         { code: "3491", name: "Women's Special", normal: "149,50 €", asap: "142,00 €", ips: "94", image: "./assets/lifeplus-products/3491-prodpic_3491_1@2x.jpg", qrCodes: ["3491"], status: "Añadido desde Shop S · búsqueda pack" },
         { code: "3492", name: "Winter Boost Pack", normal: "101,00 €", asap: "96,25 €", ips: "52,25", image: "./assets/lifeplus-products/3492-prodpic_3492_1@2x.jpg", qrCodes: ["3492"], status: "Añadido desde Shop S · búsqueda pack" },
         { code: "3493", name: "Winter Boost Pack Ultra", normal: "207,50 €", asap: "197,50 €", ips: "115,5", image: "./assets/lifeplus-products/3493-prodpic_3493_1@2x.jpg", qrCodes: ["3493"], status: "Añadido desde Shop S · búsqueda pack" },
@@ -576,12 +558,12 @@
           normal: "330,35 €",
           asap: "311,25 €",
           ips: "190",
-          image: "./assets/lifeplus-products/colon-cleanse-reference.png",
-          overlayImage: "./assets/lifeplus-products/prodpic_3400_1@2x.jpg",
-          overlayLabel: "Proanthenols 100",
-          pending: true,
-          status: "Precios e IP pendientes de recálculo manual",
-          note: "Pack manual con 7 productos. El precio normal, ASAP e IP actuales son provisionales hasta rehacer la suma en la Shop S.",
+          linkUrl: "https://ww1.lifeplus.com/SHF7Q6/S/es/es/view-cart?cart=341801342601348301340301353801340001348001",
+          qrImage: "./assets/qrs/qr-colon-cleanse-shf7q6-cart.png",
+          qrLabel: "Cart",
+          image: "./assets/lifeplus-products/colon-cleanse-pack-clean.png",
+          status: "Carrito guardado verificado en SHF7Q6 · abrir añade el pack manual completo",
+          note: "Pack manual con 7 productos. Este acceso usa el carrito guardado de LifePlus bajo la tienda SolClinic SHF7Q6 porque la composición no existe como pack nativo en LifePlus.",
           components: [
             "Colloidal Silver",
             "Cogelin",
@@ -645,8 +627,11 @@
         row.tabIndex = 0;
         const qrCodes = item.qrCodes || [];
         const primaryCode = qrCodes[0] || item.code;
-        row.dataset.href = `${shopBase}/product-details/${primaryCode}`;
-        const qrMarkup = qrCodes.length > 1
+        const primaryHref = item.linkUrl || `${shopBase}/product-details/${primaryCode}`;
+        row.dataset.href = primaryHref;
+        const qrMarkup = item.linkUrl
+          ? `<a class="qr" href="${item.linkUrl}" target="_blank" rel="noreferrer" aria-label="Abrir carrito ${item.name}" title="Abrir carrito ${item.name}"><img src="${item.qrImage || "./assets/qrs/qr-shop.png"}" alt="QR ${item.name}"><span>${item.qrLabel || "Cart"}</span><span class="qr-label">Abrir</span></a>`
+          : qrCodes.length > 1
           ? `<div class="qr-set">${qrCodes.map((code) => `<a class="qr" href="${shopBase}/product-details/${code}" target="_blank" rel="noreferrer" aria-label="Abrir pack ${code}" title="Abrir pack ${code}"><img src="./assets/qrs/qr-${code}.png" alt="QR ${code} SOUL CLINIC"><span>${code}</span><span class="qr-label">Abrir</span></a>`).join("")}</div>`
           : qrCodes.length === 1
             ? `<a class="qr" href="${shopBase}/product-details/${qrCodes[0]}" target="_blank" rel="noreferrer" aria-label="Abrir pack ${qrCodes[0]}" title="Abrir pack ${qrCodes[0]}"><img src="./assets/qrs/qr-${qrCodes[0]}.png" alt="QR ${qrCodes[0]} SOUL CLINIC"><span>${qrCodes[0]}</span><span class="qr-label">Abrir</span></a>`
@@ -655,14 +640,12 @@
           ? `<div class="visual-grid">${item.images.map((src) => `<img src="${src}" alt="${item.name}">`).join("")}</div>`
           : item.visualLabel
             ? `<div class="pack-card-code">${item.code}</div><div class="pack-card-name">${item.name}</div><div class="pack-card-meta">${item.visualLabel}</div>`
-            : item.overlayImage
-              ? `<div class="visual composite"><img class="base-image" src="${item.image}" alt="${item.name}"><div class="overlay-card"><img src="${item.overlayImage}" alt="${item.overlayLabel}"><span>${item.overlayLabel}</span></div></div>`
-              : `<img src="${item.image}" alt="${item.name}">`;
+            : `<img src="${item.image}" alt="${item.name}">`;
         const visual = item.images || item.visualLabel
-          ? `<a class="visual visual-link ${item.visualLabel ? "pack-card" : ""}" href="${shopBase}/product-details/${primaryCode}" target="_blank" rel="noreferrer" aria-label="Abrir ${item.name}" title="Abrir ${item.name}">${visualInner}</a>`
-          : item.overlayImage
-            ? `<a class="visual visual-link composite" href="${shopBase}/product-details/${primaryCode}" target="_blank" rel="noreferrer" aria-label="Abrir ${item.name}" title="Abrir ${item.name}">${visualInner}</a>`
-            : `<a class="visual visual-link" href="${shopBase}/product-details/${primaryCode}" target="_blank" rel="noreferrer" aria-label="Abrir ${item.name}" title="Abrir ${item.name}">${visualInner}</a>`;
+          ? `<a class="visual visual-link ${item.visualLabel ? "pack-card" : ""}" href="${primaryHref}" target="_blank" rel="noreferrer" aria-label="Abrir ${item.name}" title="Abrir ${item.name}">${visualInner}</a>`
+          : item.code === "Pack manual"
+            ? `<a class="visual visual-link composite" href="${primaryHref}" target="_blank" rel="noreferrer" aria-label="Abrir ${item.name}" title="Abrir ${item.name}">${visualInner}</a>`
+            : `<a class="visual visual-link" href="${primaryHref}" target="_blank" rel="noreferrer" aria-label="Abrir ${item.name}" title="Abrir ${item.name}">${visualInner}</a>`;
         row.innerHTML = `
           ${visual}
           <div>

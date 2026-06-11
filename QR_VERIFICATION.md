@@ -51,10 +51,10 @@ Estado actual:
 
 - la imagen/composicion visual ya esta corregida en la web;
 - el pack no tiene un codigo unico visible en el PDF;
-- el `Precio normal`, `Precio ASAP` y `IP` mostrados ahora en la web deben considerarse provisionales;
-- hay que recalcularlos manualmente sumando estos 7 productos dentro de la Shop `S` de Sol Clinic.
+- el `Precio normal`, `Precio ASAP` y `IP` mostrados ahora en la web siguen siendo manuales;
+- el acceso operativo validado el `2026-06-11` es un carrito guardado bajo `SHF7Q6`.
 
-Para generar el QR exacto del pack hace falta:
+Carrito validado:
 
-- lista cerrada de codigos de producto para cada uno de estos 7 articulos, y/o
-- enlace de cesta guardada de LifePlus para ese pack.
+- `https://ww1.lifeplus.com/SHF7Q6/S/es/es/view-cart?cart=341801342601348301340301353801340001348001`
+- la URL responde con `302` a `/SHF7Q6/S/es/es/view-cart` y despues `200 OK`, por lo que el flujo guardado sigue activo en la tienda correcta.

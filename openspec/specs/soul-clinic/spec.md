@@ -50,6 +50,20 @@ The project MUST treat `SHF7Q6` as the source shop ID for Soul Clinic customer f
 - THEN the shop ID MUST remain `SHF7Q6`
 - AND customer flows MUST resolve through the Soul Clinic shop context
 
+#### Scenario: Manual colon pack exception
+- GIVEN the `Limpieza Colon Basica` pack does not exist as a native LifePlus pack
+- WHEN the site links that pack for customers
+- THEN the link MAY use the verified saved-cart URL under `https://ww1.lifeplus.com/SHF7Q6/S/es/es/view-cart?cart=341801342601348301340301353801340001348001`
+- AND the documented 7-product composition MUST remain the source of truth for that exception
+
+#### Scenario: Adapting a saved cart to Soul Clinic
+- GIVEN a LifePlus saved-cart URL exists with `view-cart?cart=<id>`
+- WHEN the saved cart is used for this site
+- THEN the `cart` parameter MUST be preserved exactly
+- AND only the Shop ID in the URL path may be changed to `SHF7Q6`
+- AND the adapted URL MUST be checked against LifePlus before publishing
+- AND the QR image for the manual pack MUST point to the adapted saved-cart URL, not to the generic shop URL
+
 ### Requirement: QR catalog integrity
 The QR catalog MUST only include product codes that resolve to real detail pages in Shop `S`.
 
@@ -66,7 +80,7 @@ Manual pack references MUST preserve the documented composition and must not inv
 - GIVEN the `Limpieza Colon Basica` pack is shown in the project docs
 - WHEN the pack is referenced in the site or OpenSpec
 - THEN the documented 7-product composition MUST be preserved
-- AND provisional pricing MUST be treated as unresolved until recalculated from the Shop `S` products
+- AND the customer CTA MAY point to the verified `SHF7Q6` saved cart when the native pack is unavailable
 
 ### Requirement: Operational reference docs
 The project MUST keep the deployment and verification notes as authoritative operational references.
@@ -97,4 +111,3 @@ Key project knowledge MUST be recorded in OpenSpec so future work can rely on it
   - `QR_VERIFICATION.md`
   - `SHOP_REFERENCE.md`
   - `FTP_DEPLOY.md`
-
