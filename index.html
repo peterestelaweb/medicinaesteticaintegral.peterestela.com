@@ -122,6 +122,49 @@
         width: min(1180px, calc(100% - 40px));
         margin: 0 auto;
       }
+      .featured-video-band {
+        background: var(--paper);
+        border-bottom: 1px solid var(--line);
+      }
+      .featured-video {
+        width: min(1180px, calc(100% - 40px));
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 0.62fr 1.38fr;
+        gap: 34px;
+        align-items: center;
+        padding: 42px 0;
+      }
+      .featured-video .eyebrow {
+        color: var(--wood);
+      }
+      .featured-video h2 {
+        margin: 10px 0 14px;
+        color: var(--green);
+        font-family: "Cormorant Garamond", serif;
+        font-size: clamp(38px, 5vw, 64px);
+        line-height: 0.95;
+        font-weight: 700;
+        letter-spacing: 0;
+      }
+      .featured-video p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 16px;
+        line-height: 1.7;
+      }
+      .featured-video-frame {
+        overflow: hidden;
+        border: 1px solid var(--line);
+        background: var(--green);
+        box-shadow: 0 18px 42px rgba(7, 63, 53, 0.14);
+      }
+      .featured-video-frame video {
+        display: block;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        object-fit: cover;
+      }
       .asap-band {
         display: grid;
         grid-template-columns: 0.8fr 1.2fr;
@@ -410,6 +453,54 @@
         text-transform: uppercase;
       }
       .status.pending { color: var(--pending); }
+      .clinic-video {
+        display: grid;
+        grid-template-columns: 0.72fr 1.28fr;
+        gap: 34px;
+        align-items: center;
+        margin: 46px 0 0;
+        padding: 34px;
+        background:
+          linear-gradient(135deg, rgba(7, 63, 53, 0.96), rgba(19, 77, 62, 0.92)),
+          var(--green);
+        color: white;
+      }
+      .clinic-video .eyebrow {
+        color: #d9c4a6;
+      }
+      .clinic-video h2 {
+        margin: 10px 0 14px;
+        font-family: "Cormorant Garamond", serif;
+        font-size: clamp(38px, 5vw, 68px);
+        line-height: 0.94;
+        font-weight: 700;
+        letter-spacing: 0;
+      }
+      .clinic-video p {
+        margin: 0;
+        color: rgba(255,255,255,0.78);
+        font-size: 16px;
+        line-height: 1.7;
+      }
+      .clinic-video-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 24px;
+      }
+      .clinic-video-frame {
+        position: relative;
+        overflow: hidden;
+        border: 1px solid rgba(255,255,255,0.18);
+        background: rgba(255,255,255,0.08);
+        box-shadow: 0 24px 54px rgba(0,0,0,0.22);
+      }
+      .clinic-video-frame video {
+        display: block;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        object-fit: cover;
+      }
       .footer-note {
         margin: 26px 0 0;
         color: var(--muted);
@@ -426,8 +517,10 @@
       .hero-inner > *:nth-child(3) { animation-delay: 150ms; }
       .hero-inner > *:nth-child(4) { animation-delay: 220ms; }
       @media (max-width: 980px) {
+        .featured-video,
         .asap-band,
         .catalog-head,
+        .clinic-video,
         .program {
           grid-template-columns: 1fr;
         }
@@ -440,6 +533,7 @@
         .hero { min-height: 76svh; }
         .hero-inner,
         .page { width: min(100% - 28px, 1180px); }
+        .featured-video { width: min(100% - 28px, 1180px); }
         .hero-copy { font-size: 16px; }
         .price-legend,
         .prices { grid-template-columns: 1fr; }
@@ -448,6 +542,10 @@
         .legend-item:last-child,
         .price:last-child { border-bottom: 0; }
         .name { font-size: 28px; }
+        .clinic-video {
+          margin-top: 34px;
+          padding: 22px;
+        }
       }
     </style>
   </head>
@@ -476,6 +574,32 @@
         </div>
       </div>
     </header>
+
+    <section class="featured-video-band" aria-label="LifePlus visible en SOUL CLINIC">
+      <div class="featured-video">
+        <div>
+          <div class="eyebrow">LifePlus en consulta</div>
+          <h2>Una selección visible desde la clínica</h2>
+          <p>
+            Productos LifePlus integrados en el espacio SOUL CLINIC para acompañar el tratamiento profesional y la continuidad en casa.
+          </p>
+        </div>
+        <div class="featured-video-frame">
+          <video
+            autoplay
+            controls
+            muted
+            loop
+            playsinline
+            preload="metadata"
+            poster="./assets/videos/lifeplus-soulclinic-bottom-web-poster.jpg"
+            aria-label="Video de productos LifePlus en SOUL CLINIC"
+          >
+            <source src="./assets/videos/lifeplus-soulclinic-bottom-web.mp4" type="video/mp4" />
+          </video>
+        </div>
+      </div>
+    </section>
 
     <main class="page">
       <section class="asap-band" id="asap">
@@ -515,6 +639,33 @@
           </p>
         </div>
         <div class="program-list" id="catalog"></div>
+        <section class="clinic-video" aria-label="LifePlus en SOUL CLINIC">
+          <div>
+            <div class="eyebrow">Desde la clínica</div>
+            <h2>LifePlus en SOUL CLINIC</h2>
+            <p>
+              Productos seleccionados para acompañar la experiencia en cabina y mantener la continuidad del cuidado en casa.
+            </p>
+            <div class="clinic-video-actions">
+              <a class="button" href="#programas">Ver programas</a>
+              <a class="button secondary" href="#asap">Revisar precios ASAP</a>
+            </div>
+          </div>
+          <div class="clinic-video-frame">
+            <video
+              autoplay
+              controls
+              muted
+              loop
+              playsinline
+              preload="metadata"
+              poster="./assets/videos/lifeplus-soulclinic-bottom-web-poster.jpg"
+              aria-label="Video de productos LifePlus en SOUL CLINIC"
+            >
+              <source src="./assets/videos/lifeplus-soulclinic-bottom-web.mp4" type="video/mp4" />
+            </video>
+          </div>
+        </section>
         <p class="footer-note">
           QR generados desde URLs de SOUL CLINIC en modo shopper. También se han añadido los packs de suplementos detectados en la búsqueda `pack` de la Shop `S`, excluyendo merchandising y sin usar la ruta `M`.
         </p>

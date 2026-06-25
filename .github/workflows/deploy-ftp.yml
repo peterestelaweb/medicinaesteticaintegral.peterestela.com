@@ -14,6 +14,13 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Write deploy marker
+        run: |
+          printf 'commit=%s\nrun=%s\nbuilt_at=%s\n' \
+            '${{ github.sha }}' \
+            '${{ github.run_id }}' \
+            "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > deploy-marker.txt
+
       - name: Deploy to FTP
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
@@ -28,3 +35,15 @@ jobs:
             **/.git*
             **/.DS_Store
             **/.github/**
+
+      - name: Verify public deploy
+        run: |
+          curl --fail --silent --show-error --location \
+            https://soulclinic.peterestela.com/deploy-marker.txt \
+            | tee /tmp/deploy-marker.txt
+          grep -F "${{ github.sha }}" /tmp/deploy-marker.txt
+          curl --fail --silent --show-error --location --compressed \
+            https://soulclinic.peterestela.com/ \
+            | grep -F "Una selección visible desde la clínica"
+          curl --fail --silent --show-error --location --head \
+            https://soulclinic.peterestela.com/assets/videos/lifeplus-soulclinic-bottom-web.mp4
