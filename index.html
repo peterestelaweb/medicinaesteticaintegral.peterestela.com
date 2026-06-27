@@ -3,23 +3,24 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="deploy-marker" content="lifeplus-videos-a93d949" />
-    <title>SOUL CLINIC | Programas LifePlus</title>
+    <meta name="deploy-marker" content="yusimy-sh6kvj-v1" />
+    <title>Dra. Yusimy | Programas LifePlus</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&family=Patrick+Hand&display=swap" rel="stylesheet" />
     <style>
       :root {
-        --cream: #f7f2e9;
-        --paper: #fffaf1;
-        --ink: #18130f;
-        --muted: #6c6258;
-        --green: #073f35;
-        --green-soft: #e5eee8;
-        --wood: #a86935;
-        --line: #ded3c3;
-        --ok: #1d6b52;
-        --pending: #b66a2d;
+        --cream: #f4fbfa;
+        --paper: #ffffff;
+        --ink: #101b1c;
+        --muted: #596b6a;
+        --green: #74c7bd;
+        --green-deep: #245f5b;
+        --green-soft: #dff3f0;
+        --wood: #8ccfca;
+        --line: #cde7e4;
+        --ok: #28786f;
+        --pending: #ad6a36;
       }
 
       * { box-sizing: border-box; }
@@ -38,9 +39,8 @@
         display: grid;
         align-items: end;
         overflow: hidden;
-        background: var(--green);
+        background: #8ccfca;
       }
-      .hero video.hero-video,
       .hero img.hero-photo {
         position: absolute;
         inset: 0;
@@ -48,30 +48,76 @@
         height: 100%;
         object-fit: cover;
       }
-      .hero video.hero-video {
-        object-position: center center;
-      }
       .hero img.hero-photo {
-        object-position: 52% 85%;
+        object-position: 38% 42%;
       }
       .hero::after {
         content: "";
         position: absolute;
         inset: 0;
         background:
-          linear-gradient(90deg, rgba(7, 63, 53, 0.88) 0%, rgba(7, 63, 53, 0.52) 37%, rgba(7, 63, 53, 0.08) 78%),
-          linear-gradient(0deg, rgba(24, 19, 15, 0.22), rgba(24, 19, 15, 0.06));
+          linear-gradient(90deg, rgba(36, 95, 91, 0.88) 0%, rgba(116, 199, 189, 0.58) 45%, rgba(255, 255, 255, 0.18) 100%),
+          linear-gradient(0deg, rgba(16, 27, 28, 0.18), rgba(16, 27, 28, 0.02));
+      }
+      .site-nav {
+        position: absolute;
+        z-index: 2;
+        inset: 0 0 auto;
+        min-height: 108px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 18px 22px;
+        background: rgba(255,255,255,0.94);
+        border-bottom: 1px solid rgba(205,231,228,0.9);
+      }
+      .site-nav-inner {
+        width: min(1180px, 100%);
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: center;
+        gap: 20px;
+      }
+      .nav-links {
+        display: flex;
+        gap: 34px;
+        align-items: center;
+        color: var(--ink);
+        font-size: 13px;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      .nav-links:last-child {
+        justify-content: flex-end;
+      }
+      .nav-links a {
+        color: inherit;
+        text-decoration: none;
+      }
+      .nav-links a:hover {
+        color: var(--green-deep);
+      }
+      .brand-logo {
+        display: grid;
+        place-items: center;
+        text-decoration: none;
+      }
+      .brand-logo img {
+        width: 86px;
+        height: auto;
+        display: block;
       }
       .hero-inner {
         position: relative;
         z-index: 1;
         width: min(1180px, calc(100% - 40px));
         margin: 0 auto;
-        padding: 34px 0 42px;
+        padding: 156px 0 46px;
         color: white;
       }
       .eyebrow {
-        color: #d9c4a6;
+        color: rgba(255,255,255,0.94);
         font-size: 12px;
         font-weight: 800;
         letter-spacing: 0.18em;
@@ -85,6 +131,12 @@
         line-height: 0.88;
         font-weight: 700;
         letter-spacing: 0;
+      }
+      .script-line {
+        font-family: "Patrick Hand", cursive;
+        color: rgba(255,255,255,0.96);
+        font-size: clamp(30px, 4.4vw, 54px);
+        line-height: 1;
       }
       .hero-copy {
         max-width: 620px;
@@ -107,14 +159,14 @@
         padding: 0 18px;
         border: 1px solid rgba(255,255,255,0.72);
         background: rgba(255,255,255,0.92);
-        color: var(--green);
+        color: var(--green-deep);
         text-decoration: none;
         font-size: 14px;
         font-weight: 800;
         transition: transform 180ms ease, background 180ms ease;
       }
       .button.secondary {
-        background: rgba(7, 63, 53, 0.36);
+        background: rgba(36, 95, 91, 0.36);
         color: white;
       }
       .button:hover { transform: translateY(-2px); }
@@ -160,7 +212,8 @@
         background: var(--green);
         box-shadow: 0 18px 42px rgba(7, 63, 53, 0.14);
       }
-      .featured-video-frame video {
+      .featured-video-frame video,
+      .featured-video-frame img {
         display: block;
         width: 100%;
         aspect-ratio: 16 / 9;
@@ -176,7 +229,7 @@
       .asap-band h2,
       .catalog-head h2 {
         margin: 0;
-        color: var(--green);
+        color: var(--green-deep);
         font-family: "Cormorant Garamond", serif;
         font-size: clamp(38px, 5vw, 64px);
         line-height: 0.95;
@@ -462,8 +515,8 @@
         margin: 46px 0 0;
         padding: 34px;
         background:
-          linear-gradient(135deg, rgba(7, 63, 53, 0.96), rgba(19, 77, 62, 0.92)),
-          var(--green);
+          linear-gradient(135deg, rgba(36, 95, 91, 0.96), rgba(116, 199, 189, 0.9)),
+          var(--green-deep);
         color: white;
       }
       .clinic-video .eyebrow {
@@ -502,6 +555,14 @@
         aspect-ratio: 16 / 9;
         object-fit: cover;
       }
+      .clinic-video-frame img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        object-fit: contain;
+        padding: 36px;
+        background: white;
+      }
       .footer-note {
         margin: 26px 0 0;
         color: var(--muted);
@@ -525,6 +586,10 @@
         .program {
           grid-template-columns: 1fr;
         }
+        .catalog-head {
+          display: grid;
+          align-items: start;
+        }
         .program { gap: 14px; }
         .visual { width: 100%; }
         .prices { width: 100%; }
@@ -532,9 +597,19 @@
       }
       @media (max-width: 620px) {
         .hero { min-height: 76svh; }
+        .site-nav-inner { grid-template-columns: 1fr; gap: 10px; }
+        .nav-links { justify-content: center; gap: 18px; flex-wrap: wrap; }
+        .nav-links:last-child { justify-content: center; }
+        .brand-logo { order: -1; }
+        .brand-logo img { width: 72px; }
         .hero-inner,
         .page { width: min(100% - 28px, 1180px); }
         .featured-video { width: min(100% - 28px, 1180px); }
+        h1 {
+          max-width: 340px;
+          font-size: 44px;
+          line-height: 0.96;
+        }
         .hero-copy { font-size: 16px; }
         .price-legend,
         .prices { grid-template-columns: 1fr; }
@@ -552,22 +627,28 @@
   </head>
   <body>
     <header class="hero">
-      <video
-        class="hero-video"
-        autoplay
-        muted
-        loop
-        playsinline
-        poster="./assets/hero-product-poster.jpg"
-        aria-label="Video de hero de SOUL CLINIC y LifePlus"
-      >
-        <source src="./assets/hero-product.mp4" type="video/mp4" />
-      </video>
+      <nav class="site-nav" aria-label="Navegación principal">
+        <div class="site-nav-inner">
+          <div class="nav-links">
+            <a href="#programas">Programas</a>
+            <a href="#asap">ASAP</a>
+          </div>
+          <a class="brand-logo" href="https://medicinaesteticaintegral.com/" target="_blank" rel="noreferrer" aria-label="Abrir Medicina Estética Integral">
+            <img src="./assets/yusimy/yusimy-logo.png" alt="Yusimy Medicina Estética Integral" />
+          </a>
+          <div class="nav-links">
+            <a href="https://medicinaesteticaintegral.com/" target="_blank" rel="noreferrer">Clínica</a>
+            <a href="https://ww1.lifeplus.com/sh6kvj/S/es/es/view-cart" target="_blank" rel="noreferrer">Tienda</a>
+          </div>
+        </div>
+      </nav>
+      <img class="hero-photo" src="./assets/yusimy/doctor-yusimy.jpg" alt="Dra. Yusimy Venereo" />
       <div class="hero-inner">
-        <div class="eyebrow">Programas LifePlus recomendados</div>
-        <h1>Bienestar natural desde SOUL CLINIC</h1>
+        <div class="script-line">Dra. Yusimy</div>
+        <div class="eyebrow">Medicina estética integral · LifePlus</div>
+        <h1>Programas LifePlus para acompañar tu bienestar</h1>
         <p class="hero-copy">
-          Selección de packs con precio normal, precio ASAP mensual e IP para que cada paciente pueda elegir de forma clara.
+          Selección de packs nutricionales con precio normal, precio ASAP mensual e IP para que cada paciente pueda elegir de forma clara desde la tienda oficial de la Dra. Yusimy.
         </p>
         <div class="hero-actions">
           <a class="button" href="#programas">Ver programas</a>
@@ -576,28 +657,17 @@
       </div>
     </header>
 
-    <section class="featured-video-band" aria-label="LifePlus visible en SOUL CLINIC">
+    <section class="featured-video-band" aria-label="LifePlus en Medicina Estética Integral">
       <div class="featured-video">
         <div>
-          <div class="eyebrow">LifePlus en consulta</div>
-          <h2>Una selección visible desde la clínica</h2>
+          <div class="eyebrow">Cuidado integral</div>
+          <h2>Nutrición y estética trabajando en la misma dirección</h2>
           <p>
-            Productos LifePlus integrados en el espacio SOUL CLINIC para acompañar el tratamiento profesional y la continuidad en casa.
+            Esta página reúne los programas LifePlus que pueden acompañar los tratamientos de medicina estética, bienestar general y continuidad en casa.
           </p>
         </div>
         <div class="featured-video-frame">
-          <video
-            autoplay
-            controls
-            muted
-            loop
-            playsinline
-            preload="metadata"
-            poster="./assets/videos/lifeplus-soulclinic-bottom-web-poster.jpg"
-            aria-label="Video de productos LifePlus en SOUL CLINIC"
-          >
-            <source src="./assets/videos/lifeplus-soulclinic-bottom-web.mp4" type="video/mp4" />
-          </video>
+          <img src="./assets/yusimy/doctor-yusimy.jpg" alt="Dra. Yusimy en Medicina Estética Integral" />
         </div>
       </div>
     </section>
@@ -636,16 +706,16 @@
             <h2>Programas y packs</h2>
           </div>
           <p>
-            Precios y QR contrastados con LifePlus Espana el 7 de mayo de 2026. La Shop activa es `SOUL CLINIC` con `Shop ID SHF7Q6`, y todos los QR generados usan la ruta `S` de shopper.
+            Primera adaptación para la tienda LifePlus `sh6kvj`. Todos los enlaces usan la ruta `S` de shopper: `https://ww1.lifeplus.com/sh6kvj/S/es/es/...`.
           </p>
         </div>
         <div class="program-list" id="catalog"></div>
-        <section class="clinic-video" aria-label="LifePlus en SOUL CLINIC">
+        <section class="clinic-video" aria-label="LifePlus en Medicina Estética Integral">
           <div>
-            <div class="eyebrow">Desde la clínica</div>
-            <h2>LifePlus en SOUL CLINIC</h2>
+            <div class="eyebrow">Desde la consulta</div>
+            <h2>LifePlus en Medicina Estética Integral</h2>
             <p>
-              Productos seleccionados para acompañar la experiencia en cabina y mantener la continuidad del cuidado en casa.
+              Productos seleccionados para reforzar la experiencia en cabina y mantener hábitos de cuidado con una pauta clara.
             </p>
             <div class="clinic-video-actions">
               <a class="button" href="#programas">Ver programas</a>
@@ -653,28 +723,17 @@
             </div>
           </div>
           <div class="clinic-video-frame">
-            <video
-              autoplay
-              controls
-              muted
-              loop
-              playsinline
-              preload="metadata"
-              poster="./assets/videos/lifeplus-soulclinic-bottom-web-poster.jpg"
-              aria-label="Video de productos LifePlus en SOUL CLINIC"
-            >
-              <source src="./assets/videos/lifeplus-soulclinic-bottom-web.mp4" type="video/mp4" />
-            </video>
+            <img src="./assets/yusimy/yusimy-logo.png" alt="Logo de Yusimy" />
           </div>
         </section>
         <p class="footer-note">
-          QR generados desde URLs de SOUL CLINIC en modo shopper. También se han añadido los packs de suplementos detectados en la búsqueda `pack` de la Shop `S`, excluyendo merchandising y sin usar la ruta `M`.
+          QR y enlaces preparados desde URLs de la tienda `sh6kvj` en modo shopper. Se conserva el catálogo de packs LifePlus ya trabajado, excluyendo merchandising y sin usar la ruta `M`.
         </p>
       </section>
     </main>
 
     <script>
-      const shopBase = "https://ww1.lifeplus.com/SHF7Q6/S/es/es";
+      const shopBase = "https://ww1.lifeplus.com/sh6kvj/S/es/es";
       const items = [
         { code: "3520", name: "MR Pack - Chocolate", normal: "395,50 €", asap: "366,75 €", ips: "236,25", image: "./assets/lifeplus-products/3520-prodpic_3520_1@2x.jpg", qrCodes: ["3520"], status: "Verificado LifePlus ES", note: "Programa ADAR" },
         { code: "3521", name: "MR Pack - Vainilla", normal: "395,50 €", asap: "366,75 €", ips: "236,25", image: "./assets/lifeplus-products/3521-prodpic_3521_1@2x.jpg", qrCodes: ["3521"], status: "Verificado LifePlus ES", note: "Programa ADAR" },
@@ -710,12 +769,12 @@
           normal: "330,35 €",
           asap: "311,25 €",
           ips: "190",
-          linkUrl: "https://ww1.lifeplus.com/SHF7Q6/S/es/es/view-cart?cart=341801342601348301340301353801340001348001",
-          qrImage: "./assets/qrs/qr-colon-cleanse-shf7q6-cart.png",
+          linkUrl: "https://ww1.lifeplus.com/sh6kvj/S/es/es/view-cart?cart=341801342601348301340301353801340001348001",
+          qrImage: "./assets/qrs/qr-colon-cleanse-sh6kvj-cart.png",
           qrLabel: "Cart",
           image: "./assets/lifeplus-products/colon-cleanse-pack-clean.png",
-          status: "Carrito guardado verificado en SHF7Q6 · abrir añade el pack manual completo",
-          note: "Pack manual con 7 productos. Este acceso usa el carrito guardado de LifePlus bajo la tienda SolClinic SHF7Q6 porque la composición no existe como pack nativo en LifePlus.",
+          status: "Carrito guardado adaptado a sh6kvj · pendiente de verificación final en LifePlus",
+          note: "Pack manual con 7 productos. Este acceso conserva el carrito guardado existente y cambia únicamente la tienda a sh6kvj porque la composición no existe como pack nativo en LifePlus.",
           components: [
             "Colloidal Silver",
             "Cogelin",
@@ -784,10 +843,10 @@
         const qrMarkup = item.linkUrl
           ? `<a class="qr" href="${item.linkUrl}" target="_blank" rel="noreferrer" aria-label="Abrir carrito ${item.name}" title="Abrir carrito ${item.name}"><img src="${item.qrImage || "./assets/qrs/qr-shop.png"}" alt="QR ${item.name}"><span>${item.qrLabel || "Cart"}</span><span class="qr-label">Abrir</span></a>`
           : qrCodes.length > 1
-          ? `<div class="qr-set">${qrCodes.map((code) => `<a class="qr" href="${shopBase}/product-details/${code}" target="_blank" rel="noreferrer" aria-label="Abrir pack ${code}" title="Abrir pack ${code}"><img src="./assets/qrs/qr-${code}.png" alt="QR ${code} SOUL CLINIC"><span>${code}</span><span class="qr-label">Abrir</span></a>`).join("")}</div>`
+          ? `<div class="qr-set">${qrCodes.map((code) => `<a class="qr" href="${shopBase}/product-details/${code}" target="_blank" rel="noreferrer" aria-label="Abrir pack ${code}" title="Abrir pack ${code}"><img src="./assets/qrs/qr-${code}.png" alt="QR ${code} Dra. Yusimy"><span>${code}</span><span class="qr-label">Abrir</span></a>`).join("")}</div>`
           : qrCodes.length === 1
-            ? `<a class="qr" href="${shopBase}/product-details/${qrCodes[0]}" target="_blank" rel="noreferrer" aria-label="Abrir pack ${qrCodes[0]}" title="Abrir pack ${qrCodes[0]}"><img src="./assets/qrs/qr-${qrCodes[0]}.png" alt="QR ${qrCodes[0]} SOUL CLINIC"><span>${qrCodes[0]}</span><span class="qr-label">Abrir</span></a>`
-            : `<a class="qr" href="${shopBase}" target="_blank" rel="noreferrer" aria-label="Abrir tienda SOUL CLINIC" title="Abrir tienda SOUL CLINIC"><img src="./assets/qrs/qr-shop.png" alt="QR tienda SOUL CLINIC"><span>Shop</span><span class="qr-label">Abrir</span></a>`;
+            ? `<a class="qr" href="${shopBase}/product-details/${qrCodes[0]}" target="_blank" rel="noreferrer" aria-label="Abrir pack ${qrCodes[0]}" title="Abrir pack ${qrCodes[0]}"><img src="./assets/qrs/qr-${qrCodes[0]}.png" alt="QR ${qrCodes[0]} Dra. Yusimy"><span>${qrCodes[0]}</span><span class="qr-label">Abrir</span></a>`
+            : `<a class="qr" href="${shopBase}" target="_blank" rel="noreferrer" aria-label="Abrir tienda Dra. Yusimy" title="Abrir tienda Dra. Yusimy"><img src="./assets/qrs/qr-shop.png" alt="QR tienda Dra. Yusimy"><span>Shop</span><span class="qr-label">Abrir</span></a>`;
         const visualInner = item.images
           ? `<div class="visual-grid">${item.images.map((src) => `<img src="${src}" alt="${item.name}">`).join("")}</div>`
           : item.visualLabel

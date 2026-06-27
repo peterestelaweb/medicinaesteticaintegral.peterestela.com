@@ -1,10 +1,10 @@
-# Soul Clinic Specification
+# Dra. Yusimy LifePlus Specification
 
 ## Purpose
-Soul Clinic is a static product and marketing site for Sol Clinic / Soul Clinic programs and QR-linked LifePlus product pages.
+This project is being adapted from the previous Soul Clinic static catalog into a Dra. Yusimy / Medicina Estetica Integral product and marketing site for QR-linked LifePlus product pages.
 
 This repository currently serves as the working source for:
-- the public site at `https://soulclinic.peterestela.com`
+- a first Netlify preview for the Dra. Yusimy LifePlus catalog
 - LifePlus QR destinations for customers
 - reference documentation for product catalogs, QR verification, and FTP deployment
 
@@ -33,34 +33,35 @@ The site MUST remain deployable as a static document root with `index.html` as t
 - AND no server-side application runtime is required
 
 ### Requirement: LifePlus customer links
-Customer-facing product links MUST use the Shop `S` / `shopper` LifePlus path for `SHF7Q6`.
+Customer-facing product links MUST use the Shop `S` / `shopper` LifePlus path for `sh6kvj`.
 
 #### Scenario: QR destination for a customer
 - GIVEN a product QR is generated for a customer
 - WHEN the QR is opened
-- THEN the URL MUST resolve under `https://ww1.lifeplus.com/SHF7Q6/S/es/es/product-details/<code>`
+- THEN the URL MUST resolve under `https://ww1.lifeplus.com/sh6kvj/S/es/es/product-details/<code>`
 - AND the link MUST not use the member path `M`
 
 ### Requirement: Verified shop identity
-The project MUST treat `SHF7Q6` as the source shop ID for Soul Clinic customer flows.
+The project MUST treat `sh6kvj` as the source shop ID for Dra. Yusimy customer flows.
 
 #### Scenario: Shop validation
 - GIVEN the site references LifePlus products
 - WHEN a product page is prepared or verified
-- THEN the shop ID MUST remain `SHF7Q6`
-- AND customer flows MUST resolve through the Soul Clinic shop context
+- THEN the shop ID MUST remain `sh6kvj`
+- AND customer flows MUST resolve through the Dra. Yusimy shop context
 
 #### Scenario: Manual colon pack exception
 - GIVEN the `Limpieza Colon Basica` pack does not exist as a native LifePlus pack
 - WHEN the site links that pack for customers
-- THEN the link MAY use the verified saved-cart URL under `https://ww1.lifeplus.com/SHF7Q6/S/es/es/view-cart?cart=341801342601348301340301353801340001348001`
+- THEN the link MAY use the adapted saved-cart URL under `https://ww1.lifeplus.com/sh6kvj/S/es/es/view-cart?cart=341801342601348301340301353801340001348001`
 - AND the documented 7-product composition MUST remain the source of truth for that exception
+- AND the adapted cart MUST be checked in LifePlus before being treated as finally verified
 
-#### Scenario: Adapting a saved cart to Soul Clinic
+#### Scenario: Adapting a saved cart to Dra. Yusimy
 - GIVEN a LifePlus saved-cart URL exists with `view-cart?cart=<id>`
 - WHEN the saved cart is used for this site
 - THEN the `cart` parameter MUST be preserved exactly
-- AND only the Shop ID in the URL path may be changed to `SHF7Q6`
+- AND only the Shop ID in the URL path may be changed to `sh6kvj`
 - AND the adapted URL MUST be checked against LifePlus before publishing
 - AND the QR image for the manual pack MUST point to the adapted saved-cart URL, not to the generic shop URL
 
@@ -80,7 +81,7 @@ Manual pack references MUST preserve the documented composition and must not inv
 - GIVEN the `Limpieza Colon Basica` pack is shown in the project docs
 - WHEN the pack is referenced in the site or OpenSpec
 - THEN the documented 7-product composition MUST be preserved
-- AND the customer CTA MAY point to the verified `SHF7Q6` saved cart when the native pack is unavailable
+- AND the customer CTA MAY point to the adapted `sh6kvj` saved cart when the native pack is unavailable
 
 ### Requirement: ADAR program labelling
 MR and MR Light packs MUST show the `Programa ADAR` note in the same product-note position used by the shared LifePlus catalog pattern.
@@ -99,7 +100,16 @@ The manual colon cleanse row MUST use the clean product-composition image instea
 - WHEN the product image is loaded
 - THEN it MUST use `assets/lifeplus-products/colon-cleanse-pack-clean.png`
 - AND the row MUST not rely on nested visual overlays such as `overlayImage`, `.base-image`, or `.overlay-card`
-- AND the image MUST remain compatible with the Soul Clinic visual theme
+- AND the image MUST remain compatible with the Dra. Yusimy visual theme
+
+### Requirement: Dra. Yusimy visual identity
+The static site MUST use visual cues from `medicinaesteticaintegral.com`: the Yusimy logo, the Dra. Yusimy hero image, a white/turquoise clinical palette, and copy aligned with medicina estetica integral.
+
+#### Scenario: First viewport identity
+- GIVEN a visitor opens the catalog
+- WHEN the first viewport renders
+- THEN the page MUST clearly show the Dra. Yusimy / Medicina Estetica Integral brand
+- AND it MUST NOT show Soul Clinic as the active brand
 
 ### Requirement: Operational reference docs
 The project MUST keep the deployment and verification notes as authoritative operational references.
@@ -119,18 +129,33 @@ Key project knowledge MUST be recorded in OpenSpec so future work can rely on it
 - THEN the project context, verified shop ID, catalog constraints, and deploy rules MUST already be available
 - AND the work SHOULD start from the documented source of truth instead of chat history
 
+### Requirement: Multi-project LifePlus change tracking
+LifePlus catalog changes shared across related projects MUST be tracked per project so updates, shop IDs, prices, QR files, and deploy targets are not mixed.
+
+#### Scenario: Shared catalog update across projects
+- GIVEN a LifePlus catalog update affects multiple related sites
+- WHEN the update is applied to this Dra. Yusimy adaptation
+- THEN this OpenSpec MUST record the Yusimy-specific values and deploy status
+- AND the update MUST NOT be assumed to be live on `lifepluspacks.vitallinkplus.com` or Centro de Salud Integral 360 until those projects are separately updated and deployed
+
+#### Scenario: Deploy target separation
+- GIVEN `soulclinic.peterestela.com` and `lifepluspacks.vitallinkplus.com` both show LifePlus packs
+- WHEN a deploy succeeds for this repository
+- THEN only `soulclinic.peterestela.com` should be considered updated
+- AND `lifepluspacks.vitallinkplus.com` MUST receive its own deploy to the specific `Life Plus Packs` folder/directory on the hosting account
+- AND that separate deploy MUST be documented in the OpenSpec or operational notes for the Life Plus Packs project
+
 ## Reference Facts
 
-- Verified shop ID: `SHF7Q6`
+- Active shop ID: `sh6kvj`
 - Customer path: `S`
 - Member path: `M`
-- Live site: `https://soulclinic.peterestela.com`
+- Preview target: Netlify first, custom subdomain later
 - Entry file: `index.html`
 - GitHub repository: `https://github.com/peterestelaweb/soulcliniic.peterestela.com.git`
 - FTP deployment: GitHub Actions workflow `.github/workflows/deploy-ftp.yml`
-- Last verified deploy for this migration: commit `a8cc564`, Actions run `27380832708`, status `success`
-- Manual colon cart URL: `https://ww1.lifeplus.com/SHF7Q6/S/es/es/view-cart?cart=341801342601348301340301353801340001348001`
-- Manual colon pack pricing in Soul Clinic context:
+- Manual colon cart URL: `https://ww1.lifeplus.com/sh6kvj/S/es/es/view-cart?cart=341801342601348301340301353801340001348001`
+- Manual colon pack pricing currently inherited from Soul Clinic and pending Yusimy verification:
   - normal `330,35 €`
   - ASAP `311,25 €`
   - IP `190`
@@ -138,12 +163,34 @@ Key project knowledge MUST be recorded in OpenSpec so future work can rely on it
   - `Programa ADAR` labels for MR/MR Light
   - clean colon cleanse product image
   - saved-cart QR for the manual colon pack
+- Related LifePlus pack projects that must not be conflated:
+  - Dra. Yusimy / Medicina Estetica Integral: this current adaptation, shop `sh6kvj`
+  - Soul Clinic: historical source for this repository, shop `SHF7Q6`
+  - Life Plus Packs: `https://lifepluspacks.vitallinkplus.com`, separate deploy target, specific `Life Plus Packs` folder/directory
+  - Centro de Salud Integral 360: separate source project used as a reference for shared catalog improvements
 - Current working docs:
   - `QR_VERIFICATION.md`
   - `SHOP_REFERENCE.md`
   - `FTP_DEPLOY.md`
 
 ## Operational History
+
+### 2026-06-27 — Dra. Yusimy adaptation
+
+The user requested that this project be adapted for Medicina Estetica Integral / Dra. Yusimy using LifePlus shop `sh6kvj`.
+
+Actions applied:
+- Preserved the static catalog structure and route mode `S`.
+- Changed the active customer shop base to `https://ww1.lifeplus.com/sh6kvj/S/es/es`.
+- Downloaded local brand assets from `medicinaesteticaintegral.com`: `assets/yusimy/doctor-yusimy.jpg` and `assets/yusimy/yusimy-logo.png`.
+- Updated the first viewport to show the Dra. Yusimy visual identity and removed active Soul Clinic copy from `index.html`.
+- Regenerated product QR PNGs in `assets/qrs/` for the `sh6kvj` product URLs.
+- Added `assets/qrs/qr-colon-cleanse-sh6kvj-cart.png` for the adapted saved-cart URL.
+
+Pending:
+- Validate all product pages and the saved cart in the live LifePlus shop context.
+- Deploy the first preview to Netlify.
+- Decide the final custom subdomain and update FTP/deploy docs if production moves away from Netlify.
 
 ### 2026-06-12 — Migration from Centro de Salud Integral 360
 
@@ -166,3 +213,13 @@ Verification performed:
 - Chrome/Playwright verified `Programa ADAR` was present and `Limpieza Colon Basica` used `colon-cleanse-pack-clean.png` with `nestedVisuals = 0`.
 - Git commit `a8cc564 Add Soul Clinic ADAR labels and colon cleanse updates` was pushed to `main`.
 - GitHub Actions deploy run `27380832708` completed with `success`.
+
+### 2026-06-12 — Deploy target clarification
+
+The user clarified that three related LifePlus projects can share the same catalog/program changes, but they are separate deploy targets. A successful deploy for Soul Clinic does not update `lifepluspacks.vitallinkplus.com`.
+
+Facts recorded:
+- `https://soulclinic.peterestela.com` was checked publicly and contains the Soul Clinic update.
+- `https://lifepluspacks.vitallinkplus.com` was checked publicly and still served an older version dated `Mon, 08 Jun 2026 06:46:45 GMT`.
+- The Life Plus Packs site requires a separate deploy to its specific `Life Plus Packs` folder/directory.
+- Future LifePlus catalog changes should update each project's OpenSpec/operational notes before closing the work.

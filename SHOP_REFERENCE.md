@@ -1,16 +1,16 @@
-# Sol Clinic Shop Reference
+# Dra. Yusimy Shop Reference
 
-Shop ID principal: `SHF7Q6`
+Shop ID principal: `sh6kvj`
 
 Enlaces base de trabajo:
 
-- Member / tienda: `https://ww1.lifeplus.com/SHF7Q6/M`
-- Shopper / tienda: `https://ww1.lifeplus.com/SHF7Q6/S`
+- Member / tienda: `https://ww1.lifeplus.com/sh6kvj/M`
+- Shopper / tienda: `https://ww1.lifeplus.com/sh6kvj/S`
 
 Nota:
 
-- Toda URL de producto, carrito o flujo de compra que preparemos para Sol Clinic debe salir de esta Shop.
-- El pack manual `Limpieza Colon Basica` usa un carrito guardado bajo `SHF7Q6` porque no existe como pack nativo en LifePlus.
+- Toda URL de producto, carrito o flujo de compra que preparemos para Medicina Estetica Integral / Dra. Yusimy debe salir de esta Shop.
+- El pack manual `Limpieza Colon Basica` conserva el carrito guardado existente y cambia solo el Shop ID a `sh6kvj`; requiere verificacion final en LifePlus antes de publicar como definitivo.
 
 ## Pack manual pendiente
 
@@ -30,13 +30,13 @@ Importante:
 
 - El precio, el precio ASAP y los IP de este pack deben recalcularse manualmente.
 - No usar como definitivos los importes antiguos del PDF sin rehacer la suma en la Shop `S`.
-- Enlace validado el `2026-06-11`: `https://ww1.lifeplus.com/SHF7Q6/S/es/es/view-cart?cart=341801342601348301340301353801340001348001`
+- Enlace adaptado el `2026-06-27`: `https://ww1.lifeplus.com/sh6kvj/S/es/es/view-cart?cart=341801342601348301340301353801340001348001`
 
 ## Índice de packs Shop S
 
 Referencia tomada de la búsqueda:
 
-- `https://ww1.lifeplus.com/SHF7Q6/S/es/es/web-page/products?search=pack`
+- `https://ww1.lifeplus.com/sh6kvj/S/es/es/web-page/products?search=pack`
 
 Packs de suplementos identificados en la Shop `S`:
 

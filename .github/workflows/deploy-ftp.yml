@@ -9,6 +9,7 @@ on:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    environment: production
 
     steps:
       - name: Checkout
@@ -35,15 +36,28 @@ jobs:
             **/.git*
             **/.DS_Store
             **/.github/**
+            **/.netlify/**
+            **/.agent/**
+            **/.claude/**
+            **/.playwright-mcp/**
+            **/openspec/**
+            **/node_modules/**
+            **/PDF MUESTRA/**
+            **/hero-video-*/**
+            **/LOGO/**
+            **/assets/videos/**
+            **/assets/hero-*
+            **/assets/sol-clinic-storefront.jpg
+            **/*.md
 
       - name: Verify public deploy
         run: |
           curl --fail --silent --show-error --location \
-            https://soulclinic.peterestela.com/deploy-marker.txt \
+            https://medicinaesteticaintegral.peterestela.com/deploy-marker.txt \
             | tee /tmp/deploy-marker.txt
           grep -F "${{ github.sha }}" /tmp/deploy-marker.txt
           curl --fail --silent --show-error --location --compressed \
-            https://soulclinic.peterestela.com/ \
-            | grep -F "Una selección visible desde la clínica"
+            https://medicinaesteticaintegral.peterestela.com/ \
+            | grep -F "yusimy-sh6kvj-v1"
           curl --fail --silent --show-error --location --head \
-            https://soulclinic.peterestela.com/assets/videos/lifeplus-soulclinic-bottom-web.mp4
+            https://medicinaesteticaintegral.peterestela.com/assets/yusimy/yusimy-logo.png
