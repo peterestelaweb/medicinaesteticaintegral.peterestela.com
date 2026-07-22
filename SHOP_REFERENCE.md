@@ -2,7 +2,7 @@
 
 ## Actualizacion del catalogo · 22 julio 2026
 
-- El catalogo web contiene 41 entradas reales y unicas.
+- El catalogo web contiene 45 entradas reales y unicas, incluidos cuatro productos Solis clasificados como `Superfoods`.
 - Se añadieron los nueve productos Forever Young, incluidas las novedades `4173` y `4174`.
 - Se retiraron las tarjetas sinteticas `Serie BE / Deporte` y `Proteinas / Pack proteinas`: agrupaban productos independientes y no correspondian a packs oficiales con destino propio.
 - Se incorporo el buscador comun por producto, necesidad, codigo y familia.
