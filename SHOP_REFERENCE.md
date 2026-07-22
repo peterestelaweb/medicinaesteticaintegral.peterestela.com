@@ -1,5 +1,14 @@
 # Dra. Yusimy Shop Reference
 
+## Actualizacion del catalogo · 22 julio 2026
+
+- El catalogo web contiene 41 entradas reales y unicas.
+- Se añadieron los nueve productos Forever Young, incluidas las novedades `4173` y `4174`.
+- Se retiraron las tarjetas sinteticas `Serie BE / Deporte` y `Proteinas / Pack proteinas`: agrupaban productos independientes y no correspondian a packs oficiales con destino propio.
+- Se incorporo el buscador comun por producto, necesidad, codigo y familia.
+- Se regeneraron los QR para la Shop `sh6kvj` en ruta shopper `/S`.
+- Se corrigio la columna duplicada de precio ASAP.
+
 Shop ID principal: `sh6kvj`
 
 Enlaces base de trabajo:

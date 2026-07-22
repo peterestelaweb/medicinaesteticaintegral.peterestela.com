@@ -58,6 +58,6 @@ jobs:
           grep -F "${{ github.sha }}" /tmp/deploy-marker.txt
           curl --fail --silent --show-error --location --compressed \
             https://medicinaesteticaintegral.peterestela.com/ \
-            | grep -F "yusimy-sh6kvj-v1"
+            | grep -F "catalogo-sin-agrupaciones-20260722"
           curl --fail --silent --show-error --location --head \
             https://medicinaesteticaintegral.peterestela.com/assets/yusimy/yusimy-logo.png

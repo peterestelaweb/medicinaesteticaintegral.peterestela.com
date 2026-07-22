@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="deploy-marker" content="yusimy-sh6kvj-v1" />
+    <meta name="deploy-marker" content="catalogo-sin-agrupaciones-20260722" />
     <title>Dra. Yusimy | Programas LifePlus</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -623,6 +623,75 @@
           padding: 22px;
         }
       }
+    
+      /* master-catalog-search-v1 */
+      .catalog-controls {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+        margin: 24px 0 34px;
+        padding: 14px;
+        border: 1px solid var(--line);
+        background: var(--paper);
+      }
+      .search-field {
+        min-height: 48px;
+        width: 100%;
+        padding: 0 16px;
+        border: 1px solid var(--line);
+        background: white;
+        color: var(--ink);
+        font: inherit;
+      }
+      .search-field:focus { border-color: var(--green); }
+      .search-feedback { min-height: 1.25em; color: var(--muted); font-size: 12px; font-weight: 700; }
+      .filter-list { display: flex; gap: 8px; overflow-x: auto; }
+      .filter-button {
+        min-height: 42px;
+        padding: 0 14px;
+        border: 1px solid var(--line);
+        background: transparent;
+        color: var(--muted);
+        font: inherit;
+        font-size: 12px;
+        font-weight: 700;
+        white-space: nowrap;
+        cursor: pointer;
+      }
+      .filter-button:hover,
+      .filter-button.is-active { border-color: var(--green); background: var(--green); color: white; }
+      .filter-button:active,
+      .empty-state__action:active { transform: translateY(1px); }
+      .empty-state {
+        display: none;
+        justify-items: center;
+        gap: 10px;
+        padding: 42px 24px;
+        border: 1px solid var(--line);
+        color: var(--muted);
+        text-align: center;
+      }
+      .empty-state strong { color: var(--ink); font-family: "Cormorant Garamond", serif; font-size: 26px; }
+      .empty-state.is-visible { display: grid; }
+      .empty-state__action {
+        min-height: 42px;
+        margin-top: 8px;
+        padding: 0 16px;
+        border: 1px solid var(--green);
+        background: var(--green);
+        color: white;
+        font: inherit;
+        font-size: 13px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .is-hidden { display: none !important; }
+      @media (max-width: 980px) {
+        .program { grid-template-columns: minmax(0, 1fr); }
+        .visual { width: 100%; }
+        .prices { width: 100%; }
+      }
+  
     </style>
   </head>
   <body>
@@ -709,7 +778,17 @@
             Primera adaptación para la tienda LifePlus `sh6kvj`. Todos los enlaces usan la ruta `S` de shopper: `https://ww1.lifeplus.com/sh6kvj/S/es/es/...`.
           </p>
         </div>
+        <div class="catalog-controls" aria-label="Filtros del catálogo">
+          <input class="search-field" id="catalogSearch" type="search" placeholder="Buscar producto, necesidad, código o familia" autocomplete="off" aria-label="Buscar en todo el catálogo" />
+          <div class="search-feedback" id="searchFeedback" role="status" aria-live="polite">Productos disponibles en el catálogo</div>
+          <div class="filter-list" id="catalogFilters"></div>
+        </div>
         <div class="program-list" id="catalog"></div>
+        <div class="empty-state" id="emptyState">
+          <strong>No encontramos ese producto.</strong>
+          <span>Prueba con una necesidad, una familia o el código del producto.</span>
+          <button class="empty-state__action" id="clearCatalogSearch" type="button">Ver todo el catálogo</button>
+        </div>
         <section class="clinic-video" aria-label="LifePlus en Medicina Estética Integral">
           <div>
             <div class="eyebrow">Desde la consulta</div>
@@ -727,7 +806,7 @@
           </div>
         </section>
         <p class="footer-note">
-          QR y enlaces preparados desde URLs de la tienda `sh6kvj` en modo shopper. Se conserva el catálogo de packs LifePlus ya trabajado, excluyendo merchandising y sin usar la ruta `M`.
+          QR y enlaces preparados para la tienda `sh6kvj` en modo shopper. El catálogo reúne 41 entradas reales, incorpora la colección Forever Young y no utiliza la ruta `M`.
         </p>
       </section>
     </main>
@@ -735,6 +814,15 @@
     <script>
       const shopBase = "https://ww1.lifeplus.com/sh6kvj/S/es/es";
       const items = [
+        { code: "4144", name: "Forever Young Day Crème SPF 25", normal: "73,25 €", asap: "69,50 €", ips: "41,25", image: "./assets/lifeplus-products/4144-prodpic_4144_1@2x.jpg", qrCodes: ["4144"], status: "Verificado en Shop sh6kvj · 21 julio 2026", note: "Forever Young · 50 ml" },
+        { code: "4129", name: "Forever Young Gentle Cream Cleanser", normal: "32,00 €", asap: "30,25 €", ips: "16,25", image: "./assets/lifeplus-products/4129-prodpic_4129_1@2x.jpg", qrCodes: ["4129"], status: "Verificado en Shop sh6kvj · 21 julio 2026", note: "Forever Young · 150 ml" },
+        { code: "4130", name: "Forever Young Rejuvenating Eye Crème", normal: "29,25 €", asap: "27,75 €", ips: "16,25", image: "./assets/lifeplus-products/4130-prodpic_4130_1@2x.jpg", qrCodes: ["4130"], status: "Verificado en Shop sh6kvj · 21 julio 2026", note: "Forever Young · 15 ml" },
+        { code: "4131", name: "Forever Young Radiance Serum", normal: "71,50 €", asap: "67,75 €", ips: "41,25", image: "./assets/lifeplus-products/4131-prodpic_4131_1@2x.jpg", qrCodes: ["4131"], status: "Verificado en Shop sh6kvj · 21 julio 2026", note: "Forever Young · 30 ml" },
+        { code: "4132", name: "Forever Young Rich Moisturizing Crème", normal: "64,50 €", asap: "61,25 €", ips: "38,25", image: "./assets/lifeplus-products/4132-prodpic_4132_1@2x.jpg", qrCodes: ["4132"], status: "Verificado en Shop sh6kvj · 21 julio 2026", note: "Forever Young · 50 ml" },
+        { code: "4133", name: "Forever Young Strengthen & Restore Shampoo", normal: "18,75 €", asap: "17,75 €", ips: "9,25", image: "./assets/lifeplus-products/4133-prodpic_4133_1@2x.jpg", qrCodes: ["4133"], status: "Verificado en Shop sh6kvj · 21 julio 2026", note: "Forever Young · 250 ml" },
+        { code: "4134", name: "Forever Young Repair & Protect Conditioner", normal: "35,75 €", asap: "34,00 €", ips: "15", image: "./assets/lifeplus-products/4134-prodpic_4134_1@2x.jpg", qrCodes: ["4134"], status: "Verificado en Shop sh6kvj · 21 julio 2026", note: "Forever Young · 250 ml" },
+        { code: "4173", name: "Forever Young Clinical Peptide Crème with OPC", normal: "99,25 €", asap: "94,25 €", ips: "57,5", image: "./assets/lifeplus-products/4173-prodpic_4173_1@2x.jpg", qrCodes: ["4173"], status: "Novedad · verificado en Shop sh6kvj · 21 julio 2026", note: "Forever Young · 50 ml" },
+        { code: "4174", name: "Forever Young Active Renewal Oil with Bakuchiol", normal: "79,75 €", asap: "75,75 €", ips: "46,25", image: "./assets/lifeplus-products/4174-prodpic_4174_1@2x.jpg", qrCodes: ["4174"], status: "Novedad · verificado en Shop sh6kvj · 21 julio 2026", note: "Forever Young · 30 ml" },
         { code: "3520", name: "MR Pack - Chocolate", normal: "395,50 €", asap: "366,75 €", ips: "236,25", image: "./assets/lifeplus-products/3520-prodpic_3520_1@2x.jpg", qrCodes: ["3520"], status: "Verificado LifePlus ES", note: "Programa ADAR" },
         { code: "3521", name: "MR Pack - Vainilla", normal: "395,50 €", asap: "366,75 €", ips: "236,25", image: "./assets/lifeplus-products/3521-prodpic_3521_1@2x.jpg", qrCodes: ["3521"], status: "Verificado LifePlus ES", note: "Programa ADAR" },
         { code: "3522", name: "MR Pack - Vainilla sin edulcorante", normal: "395,50 €", asap: "366,75 €", ips: "236,25", image: "./assets/lifeplus-products/3522-prodpic_3522_1@2x.jpg", qrCodes: ["3522"], status: "Verificado LifePlus ES", note: "Programa ADAR" },
@@ -769,12 +857,12 @@
           normal: "330,35 €",
           asap: "311,25 €",
           ips: "190",
-          linkUrl: "https://ww1.lifeplus.com/sh6kvj/S/es/es/view-cart?cart=341801342601348301340301353801340001348001",
+          shopHref: "https://ww1.lifeplus.com/sh6kvj/S/es/es/view-cart?cart=341801342601348301340301353801340001348001",
           qrImage: "./assets/qrs/qr-colon-cleanse-sh6kvj-cart.png",
           qrLabel: "Cart",
           image: "./assets/lifeplus-products/colon-cleanse-pack-clean.png",
-          status: "Carrito guardado adaptado a sh6kvj · pendiente de verificación final en LifePlus",
-          note: "Pack manual con 7 productos. Este acceso conserva el carrito guardado existente y cambia únicamente la tienda a sh6kvj porque la composición no existe como pack nativo en LifePlus.",
+          status: "Carrito guardado verificado en sh6kvj · abrir añade el pack manual completo",
+          note: "Pack manual con 7 productos. Este acceso usa el carrito guardado de LifePlus bajo la Shop sh6kvj del proyecto actual porque la composición no existe como pack nativo en LifePlus.",
           components: [
             "Colloidal Silver",
             "Cogelin",
@@ -786,13 +874,69 @@
           ]
         },
         { code: "3434", name: "Be Focused Berry", normal: "82,25 €", asap: "78,25 €", ips: "47,5", image: "./assets/pdf-images/extract-058.png", qrCodes: ["3434"], status: "Lista oficial ES" },
-        { code: "Serie BE", name: "Deporte", normal: "332,00 €", asap: "315,25 €", ips: "170,25", images: ["./assets/pdf-images/extract-074.png","./assets/pdf-images/extract-071.png","./assets/pdf-images/extract-072.png","./assets/pdf-images/extract-073.png"], qrCodes: ["3434","3470","3466","4158"], note: "3434 Be Focused · 3470 Be Sustained · 3466 Be Recharged · 4158 Be Refueled", status: "Verificado por productos" },
         { code: "4168", name: "Sport Pack Sachet Berry 30 ct", normal: "282,25 €", asap: "268,50 €", ips: "153,25", image: "./assets/lifeplus-products/4168-prodpic_4168_1@2x.jpg", qrCodes: ["4168"], status: "Añadido desde Shop S · búsqueda pack" },
         { code: "4169", name: "Sport Pack Sachet Citrus 30 ct", normal: "282,25 €", asap: "268,50 €", ips: "153,25", image: "./assets/lifeplus-products/4169-prodpic_4169_1@2x.jpg", qrCodes: ["4169"], status: "Añadido desde Shop S · búsqueda pack" },
-        { code: "Proteínas", name: "Pack proteínas", normal: "356,75 €", asap: "334,00 €", ips: "158,75", images: ["./assets/pdf-images/extract-103.png","./assets/pdf-images/extract-105.png","./assets/pdf-images/extract-106.png","./assets/pdf-images/extract-107.png"], qrCodes: ["3464","3530","3531","3532"], note: "3464 Vegan Protein · 3530 Triple Protein Chocolate · 3531 Triple Protein Vainilla · 3532 Triple Protein sin edulcorante", status: "Verificado por productos" }
       ];
 
       const catalog = document.getElementById("catalog");
+      const catalogSearch = document.getElementById("catalogSearch");
+      const catalogFilters = document.getElementById("catalogFilters");
+      const emptyState = document.getElementById("emptyState");
+      const searchFeedback = document.getElementById("searchFeedback");
+      const clearCatalogSearch = document.getElementById("clearCatalogSearch");
+      const searchAliases = {
+        "MR y Control de Peso": "adelgazar adelgazamiento peso dieta batido meal replacement sustitutivo comida",
+        "Maintain & Protect": "mantener proteger mantenimiento bienestar diario vitaminas minerales",
+        "Proteína y Deporte": "proteina proteinas deporte deportivo energia recuperacion rendimiento ejercicio gimnasio",
+        "Forever Young": "forever joven belleza cosmetica cosmeticos piel rostro facial cabello pelo champu shampoo acondicionador crema serum aceite limpiador antiedad",
+        "Protocolos Manuales": "protocolo limpieza colon cleanse digestion digestivo intestinal",
+        "Especiales": "especial otros"
+      };
+      const productAliases = {
+        "4144": "crema de dia protector proteccion solar rostro facial",
+        "4129": "limpiador limpieza facial desmaquillante",
+        "4130": "contorno de ojos mirada ojeras",
+        "4131": "serum luminosidad rostro facial",
+        "4132": "hidratante nutricion piel seca crema rica",
+        "4133": "champu cabello pelo fortalecer reparar",
+        "4134": "acondicionador cabello pelo proteger reparar",
+        "4173": "peptidos opc antiedad firmeza",
+        "4174": "bakuchiol aceite renovador antiedad",
+        "3434": "concentracion enfoque focus frutos rojos",
+        "Pack manual": "limpieza colon digestion intestino protocolo",
+      };
+
+      function normalizeSearchText(value) {
+        return String(value || "")
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "")
+          .replace(/[^a-zA-Z0-9]+/g, " ")
+          .trim()
+          .toLowerCase();
+      }
+
+      function editDistance(left, right) {
+        const previous = Array.from({ length: right.length + 1 }, (_, index) => index);
+        for (let leftIndex = 1; leftIndex <= left.length; leftIndex += 1) {
+          let diagonal = previous[0];
+          previous[0] = leftIndex;
+          for (let rightIndex = 1; rightIndex <= right.length; rightIndex += 1) {
+            const above = previous[rightIndex];
+            previous[rightIndex] = left[leftIndex - 1] === right[rightIndex - 1]
+              ? diagonal
+              : 1 + Math.min(diagonal, previous[rightIndex - 1], above);
+            diagonal = above;
+          }
+        }
+        return previous[right.length];
+      }
+
+      function termMatches(term, words, searchableText) {
+        if (searchableText.includes(term)) return true;
+        if (term.length < 5 || /^\d+$/.test(term)) return false;
+        const allowedDistance = term.length >= 9 ? 2 : 1;
+        return words.some((word) => Math.abs(word.length - term.length) <= allowedDistance && editDistance(term, word) <= allowedDistance);
+      }
       const groups = [
         {
           title: "MR y Control de Peso",
@@ -807,7 +951,12 @@
         {
           title: "Proteína y Deporte",
           eyebrow: "Familia",
-          match: (item) => item.name.includes("Protein") || item.name.includes("Sport Pack") || item.code === "Serie BE" || item.code === "Proteínas" || item.code === "3434" || item.name.includes("Be Focused")
+          match: (item) => item.name.includes("Protein") || item.name.includes("Sport Pack") || item.code === "3434" || item.name.includes("Be Focused")
+        },
+        {
+          title: "Forever Young",
+          eyebrow: "Cuidado personal",
+          match: (item) => item.name.startsWith("Forever Young")
         },
         {
           title: "Protocolos Manuales",
@@ -821,6 +970,12 @@
         }
       ];
 
+      let activeGroup = "Todos";
+      const filterNames = ["Todos", ...groups.map((group) => group.title)];
+      catalogFilters.innerHTML = filterNames.map((name) => (
+        `<button class="filter-button${name === activeGroup ? " is-active" : ""}" type="button" data-filter="${name}">${name}</button>`
+      )).join("");
+
       const rendered = new Set();
       groups.forEach((group) => {
         const groupItems = items.filter((item) => !rendered.has(item.code) && group.match(item));
@@ -828,6 +983,7 @@
 
         const heading = document.createElement("div");
         heading.className = "group-title";
+        heading.dataset.group = group.title;
         heading.innerHTML = `<div class="eyebrow">${group.eyebrow}</div><h3>${group.title}</h3>`;
         catalog.appendChild(heading);
 
@@ -836,30 +992,50 @@
         const row = document.createElement("article");
         row.className = "program";
         row.tabIndex = 0;
+        row.dataset.group = group.title;
+        row.dataset.search = normalizeSearchText([
+          group.title,
+          group.eyebrow,
+          searchAliases[group.title],
+          productAliases[item.code],
+          item.code,
+          item.name,
+          item.status,
+          item.note,
+          item.normal,
+          item.asap,
+          item.ips,
+          (item.qrCodes || []).join(" "),
+          (item.components || []).join(" ")
+        ].join(" "));
+        row.dataset.name = normalizeSearchText(item.name);
+        row.dataset.code = normalizeSearchText(item.code);
         const qrCodes = item.qrCodes || [];
         const primaryCode = qrCodes[0] || item.code;
-        const primaryHref = item.linkUrl || `${shopBase}/product-details/${primaryCode}`;
-        row.dataset.href = primaryHref;
-        const qrMarkup = item.linkUrl
-          ? `<a class="qr" href="${item.linkUrl}" target="_blank" rel="noreferrer" aria-label="Abrir carrito ${item.name}" title="Abrir carrito ${item.name}"><img src="${item.qrImage || "./assets/qrs/qr-shop.png"}" alt="QR ${item.name}"><span>${item.qrLabel || "Cart"}</span><span class="qr-label">Abrir</span></a>`
+        const itemHref = qrCodes.length
+          ? `${shopBase}/product-details/${primaryCode}`
+          : (item.shopHref || `${shopBase}/web-page/products?tags=view_all&show=12&sortby=popularity`);
+        row.dataset.href = itemHref;
+        const qrMarkup = item.qrImage
+          ? `<a class="qr" href="${itemHref}" target="_blank" rel="noreferrer" aria-label="Abrir ${item.name}" title="Abrir ${item.name}"><img src="${item.qrImage}" alt="QR ${item.name}"><span>${item.qrLabel || "Cart"}</span><span class="qr-label">Abrir</span></a>`
           : qrCodes.length > 1
-          ? `<div class="qr-set">${qrCodes.map((code) => `<a class="qr" href="${shopBase}/product-details/${code}" target="_blank" rel="noreferrer" aria-label="Abrir pack ${code}" title="Abrir pack ${code}"><img src="./assets/qrs/qr-${code}.png" alt="QR ${code} Dra. Yusimy"><span>${code}</span><span class="qr-label">Abrir</span></a>`).join("")}</div>`
+          ? `<div class="qr-set">${qrCodes.map((code) => `<a class="qr" href="${shopBase}/product-details/${code}" target="_blank" rel="noreferrer" aria-label="Abrir pack ${code}" title="Abrir pack ${code}"><img src="./assets/qrs/qr-${code}.png" alt="QR ${code} Lifeplus"><span>${code}</span><span class="qr-label">Abrir</span></a>`).join("")}</div>`
           : qrCodes.length === 1
-            ? `<a class="qr" href="${shopBase}/product-details/${qrCodes[0]}" target="_blank" rel="noreferrer" aria-label="Abrir pack ${qrCodes[0]}" title="Abrir pack ${qrCodes[0]}"><img src="./assets/qrs/qr-${qrCodes[0]}.png" alt="QR ${qrCodes[0]} Dra. Yusimy"><span>${qrCodes[0]}</span><span class="qr-label">Abrir</span></a>`
-            : `<a class="qr" href="${shopBase}" target="_blank" rel="noreferrer" aria-label="Abrir tienda Dra. Yusimy" title="Abrir tienda Dra. Yusimy"><img src="./assets/qrs/qr-shop.png" alt="QR tienda Dra. Yusimy"><span>Shop</span><span class="qr-label">Abrir</span></a>`;
+            ? `<a class="qr" href="${shopBase}/product-details/${qrCodes[0]}" target="_blank" rel="noreferrer" aria-label="Abrir pack ${qrCodes[0]}" title="Abrir pack ${qrCodes[0]}"><img src="./assets/qrs/qr-${qrCodes[0]}.png" alt="QR ${qrCodes[0]} Lifeplus"><span>${qrCodes[0]}</span><span class="qr-label">Abrir</span></a>`
+            : `<a class="qr" href="${itemHref}" target="_blank" rel="noreferrer" aria-label="Abrir catálogo Lifeplus" title="Abrir catálogo Lifeplus"><img src="./assets/qrs/qr-shop.png" alt="QR tienda Lifeplus"><span>Shop</span><span class="qr-label">Abrir</span></a>`;
         const visualInner = item.images
           ? `<div class="visual-grid">${item.images.map((src) => `<img src="${src}" alt="${item.name}">`).join("")}</div>`
           : item.visualLabel
             ? `<div class="pack-card-code">${item.code}</div><div class="pack-card-name">${item.name}</div><div class="pack-card-meta">${item.visualLabel}</div>`
             : `<img src="${item.image}" alt="${item.name}">`;
         const visual = item.images || item.visualLabel
-          ? `<a class="visual visual-link ${item.visualLabel ? "pack-card" : ""}" href="${primaryHref}" target="_blank" rel="noreferrer" aria-label="Abrir ${item.name}" title="Abrir ${item.name}">${visualInner}</a>`
+          ? `<a class="visual visual-link ${item.visualLabel ? "pack-card" : ""}" href="${itemHref}" target="_blank" rel="noreferrer" aria-label="Abrir ${item.name}" title="Abrir ${item.name}">${visualInner}</a>`
           : item.code === "Pack manual"
-            ? `<a class="visual visual-link composite" href="${primaryHref}" target="_blank" rel="noreferrer" aria-label="Abrir ${item.name}" title="Abrir ${item.name}">${visualInner}</a>`
-            : `<a class="visual visual-link" href="${primaryHref}" target="_blank" rel="noreferrer" aria-label="Abrir ${item.name}" title="Abrir ${item.name}">${visualInner}</a>`;
+            ? `<a class="visual visual-link composite" href="${itemHref}" target="_blank" rel="noreferrer" aria-label="Abrir ${item.name}" title="Abrir ${item.name}">${visualInner}</a>`
+            : `<a class="visual visual-link" href="${itemHref}" target="_blank" rel="noreferrer" aria-label="Abrir ${item.name}" title="Abrir ${item.name}">${visualInner}</a>`;
         row.innerHTML = `
           ${visual}
-          <div>
+          <div class="program-copy">
             <div class="code">${item.code}</div>
             <div class="name">${item.name}</div>
             ${item.note ? `<div class="note">${item.note}</div>` : ""}
@@ -872,12 +1048,78 @@
           </div>
           <div>
             ${qrMarkup}
-            <div class="status${item.pending ? " pending" : ""}" style="margin-top: 12px;">${item.status}</div>
+            <div class="status status-wrap${item.pending ? " pending" : ""}">${item.status}</div>
           </div>
         `;
         catalog.appendChild(row);
         });
       });
+
+      function applyCatalogFilters() {
+        const queryTerms = normalizeSearchText(catalogSearch.value).split(/\s+/).filter(Boolean);
+        const normalizedQuery = queryTerms.join(" ");
+        const hasQuery = queryTerms.length > 0;
+        let visibleRows = 0;
+
+        document.querySelectorAll(".program").forEach((row) => {
+          const searchableWords = row.dataset.search.split(" ");
+          // La búsqueda escrita consulta todo el catálogo; los botones vuelven a
+          // funcionar como filtro cuando el campo está vacío.
+          const groupMatches = hasQuery || activeGroup === "Todos" || row.dataset.group === activeGroup;
+          const queryMatches = queryTerms.every((term) => termMatches(term, searchableWords, row.dataset.search));
+          const isVisible = groupMatches && queryMatches;
+          row.classList.toggle("is-hidden", !isVisible);
+          if (isVisible) {
+            visibleRows += 1;
+            const exactNameMatch = row.dataset.name.includes(normalizedQuery) ? 100 : 0;
+            const exactCodeMatch = row.dataset.code === normalizedQuery ? 200 : 0;
+            const nameTermMatches = queryTerms.filter((term) => row.dataset.name.includes(term)).length * 20;
+            row.style.order = hasQuery ? String(-(exactCodeMatch + exactNameMatch + nameTermMatches)) : "";
+          } else {
+            row.style.order = "";
+          }
+        });
+
+        document.querySelectorAll(".group-title").forEach((heading) => {
+          const hasVisibleRows = [...document.querySelectorAll(`.program[data-group="${heading.dataset.group}"]`)]
+            .some((row) => !row.classList.contains("is-hidden"));
+          heading.classList.toggle("is-hidden", hasQuery || !hasVisibleRows);
+        });
+
+        emptyState.classList.toggle("is-visible", visibleRows === 0);
+        searchFeedback.textContent = hasQuery
+          ? `${visibleRows} ${visibleRows === 1 ? "producto encontrado" : "productos encontrados"}`
+          : activeGroup === "Todos"
+            ? `${visibleRows} productos en el catálogo`
+            : `${visibleRows} productos en ${activeGroup}`;
+      }
+
+      function setActiveGroup(groupName) {
+        activeGroup = groupName;
+        catalogFilters.querySelectorAll(".filter-button").forEach((filterButton) => {
+          filterButton.classList.toggle("is-active", filterButton.dataset.filter === activeGroup);
+        });
+      }
+
+      catalogSearch.addEventListener("input", () => {
+        if (catalogSearch.value.trim()) setActiveGroup("Todos");
+        applyCatalogFilters();
+      });
+      catalogFilters.addEventListener("click", (event) => {
+        const button = event.target.closest(".filter-button");
+        if (!button) return;
+        setActiveGroup(button.dataset.filter);
+        catalogSearch.value = "";
+        applyCatalogFilters();
+      });
+      clearCatalogSearch.addEventListener("click", () => {
+        catalogSearch.value = "";
+        setActiveGroup("Todos");
+        applyCatalogFilters();
+        catalogSearch.focus();
+      });
+
+      applyCatalogFilters();
     </script>
   </body>
 </html>
